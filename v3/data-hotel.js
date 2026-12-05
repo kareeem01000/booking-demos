@@ -2,7 +2,7 @@ window.VENUE = {
   id: 'vn_hotel_waha', slug: 'hotel', kind: 'فندق', name: 'فندق الواحة',
   tagline: 'إقامة هادية بخدمة بيتية، وإطلالة تريّحك',
   city: 'مدينة تجريبية', area: 'كورنيش النيل', rating: 4.9, reviews: 312,
-  currency: 'ج.م', phone: '0100 000 0000', whatsapp: '201000000000',
+  currency: 'ج.م', phone: '0100 088 9309', whatsapp: '201000889309',
   email: 'kareeem01000@gmail.com',
   checkIn: '2 م', checkOut: '12 م', hours: 'استقبال 24 ساعة',
   gallery: [IMG.hotel, IMG.room, IMG.fam, IMG.suite, IMG.ter],
