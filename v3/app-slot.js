@@ -303,12 +303,9 @@ document.addEventListener('click',async function(e){
 });
 
 function mail(b,x,svc){
-  var body={_subject:'حجز جديد: '+V.name+' ('+b.code+')','رقم الحجز':b.code,'الاسم':b.guest_name,'الموبايل':b.guest_phone,'الإيميل':b.guest_email||'-',
-    'الخدمة':b.unit_name,'مع':x?x.name:'-','اليوم':b.start_date,'الساعة':b.slot||'-','الإجمالي':money(b.total),'العربون':money(b.deposit),'ملاحظات':b.notes||'-'};
-  fetch('https://formsubmit.co/ajax/'+V.email,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
-    .then(function(r){return r.ok?r.json():Promise.reject(r.status);})
-    .then(function(){sessionStorage.setItem('bk_mail','اتبعت إشعار بالحجز على إيميل المكان.');var m=q('#mail');if(m)m.textContent=sessionStorage.getItem('bk_mail');})
-    .catch(function(){sessionStorage.setItem('bk_mail','مقدرناش نبعت الإيميل دلوقتي. الحجز اتسجل، كمّل بالواتساب.');var m=q('#mail');if(m)m.textContent=sessionStorage.getItem('bk_mail');});
+  /* Sent by the database trigger on insert; the page only confirms it. */
+  sessionStorage.setItem('bk_mail','الحجز اتسجل، والإشعار اتبعت على إيميل المكان.');
+  var m=q('#mail'); if(m) m.textContent=sessionStorage.getItem('bk_mail');
 }
 function ics(code){
   DB.get(code).then(function(b){
