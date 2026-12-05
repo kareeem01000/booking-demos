@@ -2,7 +2,7 @@ window.VENUE = {
   id: 'vn_salon_lamsa', slug: 'salon', mode: 'slot', kind: 'صالون', name: 'صالون لمسة',
   tagline: 'شعر ومكياج وعناية، بمواعيد مظبوطة من غير انتظار',
   city: 'مدينة تجريبية', area: 'مدينة نصر', rating: 4.8, reviews: 412,
-  currency: 'ج.م', phone: '0100 000 0000', whatsapp: '201000000000', email: 'kareeem01000@gmail.com',
+  currency: 'ج.م', phone: '0100 088 9309', whatsapp: '201000889309', email: 'kareeem01000@gmail.com',
   checkIn: 'الموعد', checkOut: '', resWord: 'الخبيرة', unitWord: 'الموعد', anyRes: 'أي خبيرة متاحة', slotPlural: 'مواعيد متاحة',
   hours: 'يوميًا · 10 ص إلى 10 م',
   gallery: [IMG.salon, IMG.salon2],
