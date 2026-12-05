@@ -33,7 +33,6 @@ header.top{padding:24px 0 4px}
 .row{display:flex;align-items:center;gap:12px;padding:14px 16px;text-decoration:none;color:inherit;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:none}
 .row:active{background:#faf9f6}
-.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--brand)}
 .row .tx{flex:1;min-width:0}
 .row b{display:block;font-size:15px}
 .row small{color:var(--muted);font-size:12.5px}
@@ -78,6 +77,14 @@ var CATALOG = [
   { n:'جيم',                c:'رياضة وملاعب', d:'حصة أو تدريب شخصي',        h:'v3/gym.html' },
   { n:'ملاعب بادل وكورة',   c:'رياضة وملاعب', d:'حجز بالساعة',              h:'v3/court.html' },
   { n:'مطعم',               c:'أكل وكافيهات', d:'حجز طاولة بالعدد والوقت',  h:'v3/resto.html' },
+  { n:'سبا ومساج',          c:'جمال وعناية', d:'مساج وحمام مغربي',         h:'v3/book.html?v=spa' },
+  { n:'أكاديمية رياضية',    c:'رياضة وملاعب', d:'تدريب ناشئين',             h:'v3/book.html?v=academy' },
+  { n:'مدرب شخصي',          c:'رياضة وملاعب', d:'تدريب فردي وخطة تغذية',    h:'v3/book.html?v=trainer' },
+  { n:'ملاعب تنس',          c:'رياضة وملاعب', d:'حجز بالساعة',              h:'v3/book.html?v=tennis' },
+  { n:'كافيه',              c:'أكل وكافيهات', d:'حجز طاولة',                h:'v3/book.html?v=cafe' },
+  { n:'بلايستيشن وجيمنج',   c:'أكل وكافيهات', d:'حجز جهاز بالساعة',         h:'v3/book.html?v=gaming' },
+  { n:'قاعة أفراح ومناسبات', c:'مناسبات',     d:'حجز قاعة بالتجهيز',        h:'v3/book.html?v=hall' },
+  { n:'شاليهات وشقق مفروشة', c:'سكن وإقامة',  d:'إقامة قصيرة بالليلة',      h:'v3/book.html?v=chalet' },
   { n:'فندق',               c:'سكن وإقامة',   d:'غرف بأسعار ومتاح يومي',    h:'v3/hotel.html' }
 ];
 var COLORS = {'صحة وعيادات':'#0e7f8f','جمال وعناية':'#8c2f5a','رياضة وملاعب':'#3f5d2a','أكل وكافيهات':'#7a4a1e','سكن وإقامة':'#14513f','مناسبات':'#8a6a1f','سيارات':'#2f4858','خدمات':'#5c4b8a','تعليم وأعمال':'#0f5c8c'};
@@ -101,7 +108,7 @@ function render(){
   Object.keys(groups).forEach(function(c){
     html += '<section class="sec"><div class="sec-head"><h2>'+c+'</h2><span>'+groups[c].length+'</span></div><div class="rows">';
     groups[c].forEach(function(x){
-      html += '<a class="row" href="'+x.h+'"><span class="dot" style="background:'+(COLORS[c]||'#14513f')+'"></span>'+
+      html += '<a class="row" href="'+x.h+'">'+
         '<span class="tx"><b>'+x.n+'</b><small>'+x.d+'</small></span><span class="arw">←</span></a>';
     });
     html += '</div></section>';
