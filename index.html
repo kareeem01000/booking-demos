@@ -1,1 +1,113 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>نظام حجز أونلاين لأي نشاط</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Tajawal:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@700&family=Aref+Ruqaa:wght@700&family=Changa:wght@800&family=Readex+Pro:wght@600&family=Amiri:wght@700&display=swap"><link rel="stylesheet" href="style.css"></head><body style="--bg:#f7f4ee;--ink:#1c1c1c;font-family:Tajawal,sans-serif"><main class="home"><span class="eb">أمثلة تجريبية</span><h1>نظام حجز أونلاين لأي نشاط</h1><p>ست أمثلة بنفس النظام وبهوية مختلفة لكل نشاط. اختار واحد وجرّب الحجز من موبايلك. الصور والأسماء والأرقام كلها تجريبية.</p><div class="cards"><a class="card" href="hotel.html" data-img="hotel" style="--cf:'El Messiri',Tajawal,serif"><div><b>فندق</b><small>حجز غرف بتقويم الأسعار والمتاح</small></div></a><a class="card" href="dental.html" data-img="dental" style="--cf:'IBM Plex Sans Arabic',Tajawal,serif"><div><b>عيادة أسنان</b><small>كشف وجلسات واختيار الدكتور</small></div></a><a class="card" href="salon.html" data-img="salon" style="--cf:'Aref Ruqaa',Tajawal,serif"><div><b>صالون</b><small>خدمات وخبيرات ومواعيد</small></div></a><a class="card" href="gym.html" data-img="gym" style="--cf:'Changa',Tajawal,serif"><div><b>جيم</b><small>حصص وتدريب شخصي</small></div></a><a class="card" href="court.html" data-img="court" style="--cf:'Readex Pro',Tajawal,serif"><div><b>ملاعب بادل وكورة</b><small>حجز الملعب بالساعة</small></div></a><a class="card" href="resto.html" data-img="resto" style="--cf:'Amiri',Tajawal,serif"><div><b>مطعم</b><small>حجز طاولة بالمكان والعدد</small></div></a></div></main><script src="img-hotel.js"></script><script src="img-dental.js"></script><script src="img-salon.js"></script><script src="img-gym.js"></script><script src="img-court.js"></script><script src="img-resto.js"></script><script>document.querySelectorAll("[data-img]").forEach(function(a){a.style.backgroundImage="url("+IMG[a.dataset.img]+")"})</script></body></html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>نظام حجز أونلاين لأي نشاط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#141a1f;--muted:#6b7680;--line:#e3e0d8;--bg:#f7f5f0;--surface:#fff;--brand:#14513f;--brand2:#1f7a5c;--gold:#b8893b}
+html,body{margin:0;padding:0}
+body{font-family:'Tajawal',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:'El Messiri','Tajawal',sans-serif;margin:0;line-height:1.35}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
+header.top{padding:26px 0 6px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-family:'El Messiri';font-weight:700;font-size:19px;box-shadow:0 6px 16px rgba(20,81,63,.25)}
+.brand b{font-family:'El Messiri';font-size:19px}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:-2px}
+.hero{margin:20px 0 0}
+.hero h1{font-size:clamp(23px,6.2vw,32px)}
+.hero p{color:var(--muted);margin:10px 0 0;font-size:14.5px}
+.sec{margin-top:32px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sec-head h2{font-size:16.5px}
+.sec-head span{font-size:12px;color:var(--muted)}
+.cards{display:grid;gap:14px}
+.card{position:relative;display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(20,26,31,.05)}
+.card .ph{height:130px;background-size:cover;background-position:center;background-color:#ddd;position:relative}
+.card .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.40))}
+.card .body{padding:14px 16px 16px}
+.card h3{font-size:17px}
+.card p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+.chip{position:absolute;top:12px;inset-inline-start:12px;z-index:2;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--brand);border:1px solid rgba(255,255,255,.7)}
+.chip.new{background:var(--gold);color:#fff;border-color:transparent}
+.chip.soon{background:rgba(255,255,255,.94);color:#8a6a1f}
+.chip.todo{background:rgba(255,255,255,.94);color:var(--muted)}
+.card.ready{border-color:rgba(20,81,63,.35);box-shadow:0 10px 26px rgba(20,81,63,.13)}
+.cta{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;color:var(--brand);font-size:14px}
+.card.dim .ph{filter:grayscale(.55) brightness(.94)}
+.old{margin-top:10px;font-size:12px;color:var(--muted)}
+.old a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.note{margin-top:26px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12px}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}.card.ready{grid-column:1/-1}.card.ready .ph{height:200px}}
+</style></head><body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">ح</div><div><b>نظام حجز</b><small>لأي نشاط · نسخة تجريبية</small></div></div>
+  </header>
+
+  <div class="hero">
+    <h1>نظام حجز أونلاين كامل، لكل نشاط</h1>
+    <p>نفس النظام في كل نشاط: بحث بالتواريخ والعدد، نتائج مرتبة بفلاتر، صفحة تفاصيل، سلة بملخص السعر والعربون، تأكيد بكود، متابعة الحجز، وشاشة إدارة. اختار نشاط وجرّب من موبايلك.</p>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head"><h2>جاهز للتجربة الآن</h2><span>نشاط واحد</span></div>
+    <div class="cards">
+      <a class="card ready" href="v3/hotel.html">
+        <div class="ph" data-img="hotel"><span class="chip new">النسخة الجديدة 3</span></div>
+        <div class="body">
+          <h3>فندق</h3>
+          <p>غرف بأسعار ومتاح يوميًا، تفاصيل الغرفة وسياسة الإلغاء، عربون 25%، وشاشة إدارة بتقويم إشغال. الحجوزات بتتحفظ على السيرفر وبتظهر على أي جهاز.</p>
+          <div class="cta">جرّب الحجز ←</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>قيد البناء</h2><span>النسخة 3 لسه بتتبني</span></div>
+    <div class="cards">
+      <div class="card dim">
+        <div class="ph" data-img="dental"><span class="chip soon">قريبًا</span></div>
+        <div class="body"><h3>عيادة أسنان</h3><p>اختيار الخدمة والدكتور والموعد المتاح، بنفس ترتيب الحجز.</p>
+        <div class="old">النسخة القديمة: <a href="dental.html">عيادة أسنان (نظام سابق)</a></div></div>
+      </div>
+      <div class="card dim">
+        <div class="ph" data-img="court"><span class="chip soon">قريبًا</span></div>
+        <div class="body"><h3>ملاعب بادل وكورة</h3><p>حجز الملعب بالساعة مع المتاح في كل توقيت.</p>
+        <div class="old">النسخة القديمة: <a href="court.html">ملاعب (نظام سابق)</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>لسه ما اتبناش بالنسخة الجديدة</h2><span>3 أنشطة</span></div>
+    <div class="cards">
+      <div class="card dim">
+        <div class="ph" data-img="salon"><span class="chip todo">لم يبدأ</span></div>
+        <div class="body"><h3>صالون</h3><p>حجز خدمات وخبيرات بمواعيد.</p>
+        <div class="old">النسخة القديمة: <a href="salon.html">صالون (نظام سابق)</a></div></div>
+      </div>
+      <div class="card dim">
+        <div class="ph" data-img="gym"><span class="chip todo">لم يبدأ</span></div>
+        <div class="body"><h3>جيم</h3><p>حصص وتدريب شخصي.</p>
+        <div class="old">النسخة القديمة: <a href="gym.html">جيم (نظام سابق)</a></div></div>
+      </div>
+      <div class="card dim">
+        <div class="ph" data-img="resto"><span class="chip todo">لم يبدأ</span></div>
+        <div class="body"><h3>مطعم</h3><p>حجز طاولة بالمكان والعدد.</p>
+        <div class="old">النسخة القديمة: <a href="resto.html">مطعم (نظام سابق)</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="note"><b>ملاحظة:</b> كل الأسماء والأسعار والصور تجريبية، ومفيش أي دفع حقيقي. حجوزات النسخة الجديدة بتتحفظ على السيرفر وبيوصل إشعار على إيميل المكان.</div>
+
+  <footer>نظام حجز · نسخة تجريبية للعرض</footer>
+</div>
+<script src="img-hotel.js"></script><script src="img-dental.js"></script><script src="img-salon.js"></script><script src="img-gym.js"></script><script src="img-court.js"></script><script src="img-resto.js"></script>
+<script>document.querySelectorAll("[data-img]").forEach(function(a){a.style.backgroundImage="url("+IMG[a.dataset.img]+")"})</script>
+</body></html>
