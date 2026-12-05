@@ -107,29 +107,43 @@ window.DB = (function () {
     opts.headers = Object.assign({ apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, opts.headers || {});
     return fetch(SB_URL + '/rest/v1/' + path, opts).then(function (r) {
       if (!r.ok) return r.text().then(function (t) { throw new Error(r.status + ' ' + t.slice(0, 120)); });
-      return r.json();
+      return r.status === 201 || r.status === 204 ? null : r.json();
     });
   }
+  function rpc(fn, args) {
+    return sb('rpc/' + fn, { method: 'POST', body: JSON.stringify(args) });
+  }
+  /* Anonymous visitors can only INSERT bookings. Reads go through narrow functions:
+     get by code, a slots-only list for availability, and passcode-gated admin calls. */
+  function adminPass(force) {
+    var p = sessionStorage.getItem('bk_admin_pass');
+    if (!p || force) { p = window.prompt('كلمة سر لوحة الإدارة:') || ''; sessionStorage.setItem('bk_admin_pass', p); }
+    return p;
+  }
+  function inAdmin() { return /^#\/admin/.test(location.hash || ''); }
   var remote = {
     seedRates: local.seedRates,
     rates: local.rates,
     list: function (venueId) {
-      var q = 'bookings?select=*&order=created_at.desc';
-      if (venueId) q += '&venue_id=eq.' + encodeURIComponent(venueId);
-      return sb(q);
+      if (inAdmin()) {
+        return rpc('admin_list', { p_venue: venueId || null, p_pass: adminPass() }).catch(function () {
+          sessionStorage.removeItem('bk_admin_pass'); return [];
+        });
+      }
+      return rpc('booked_slots', { p_venue: venueId || '' });
     },
     get: function (c) {
-      var k = String(c || '').toUpperCase().trim();
-      return sb('bookings?select=*&code=eq.' + encodeURIComponent(k)).then(function (rows) { return rows[0] || null; });
+      return rpc('get_booking', { p_code: String(c || '') }).then(function (rows) { return rows[0] || null; });
     },
     create: function (b) {
       b.code = code();
-      b.status = b.status || 'pending';
-      return sb('bookings', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify(b) })
-        .then(function (rows) { return rows[0]; });
+      b.status = 'pending';
+      b.id = uid();
+      return sb('bookings', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(b) })
+        .then(function () { b.created_at = new Date().toISOString(); return b; });
     },
     setStatus: function (id, status) {
-      return sb('bookings?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ status: status }) })
+      return rpc('admin_set_status', { p_id: id, p_status: status, p_pass: adminPass() })
         .then(function (rows) { return rows[0] || null; });
     },
     reset: function () {}
