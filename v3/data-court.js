@@ -2,7 +2,7 @@ window.VENUE = {
   id: 'vn_court_nakhil', slug: 'court', mode: 'slot', kind: 'ملاعب بادل وكورة', name: 'ملاعب النخيل',
   tagline: 'ملاعب بادل وكورة بخماسي عشب صناعي وإضاءة ليلية',
   city: 'مدينة تجريبية', area: 'الشيخ زايد', rating: 4.7, reviews: 268,
-  currency: 'ج.م', phone: '0100 000 0000', whatsapp: '201000000000', email: 'kareeem01000@gmail.com',
+  currency: 'ج.م', phone: '0100 088 9309', whatsapp: '201000889309', email: 'kareeem01000@gmail.com',
   checkIn: 'الموعد', checkOut: '', hours: 'يوميًا · 9 ص إلى 12 م',
   resWord: 'الملعب', unitWord: 'الملعب',
   gallery: [IMG.court, IMG.court2],
