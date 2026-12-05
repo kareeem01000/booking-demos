@@ -195,7 +195,7 @@ async function vTrack(r) {
       '<button class="btn primary wide" data-a="track">اعرض الحجز</button></div>' + foot() + '</main>';
   }
   var b = await DB.get(code);
-  if (!b) return top('#/track') + '<div style="height:66px"></div><main class="sheet narrow"><div class="card empty">مفيش حجز بالرقم ده على الجهاز. الحجوزات في الديمو محفوظة على المتصفح اللي اتعمل عليه الحجز.</div></main>';
+  if (!b) return top('#/track') + '<div style="height:66px"></div><main class="sheet narrow"><div class="card empty">مفيش حجز بالرقم ده. راجع الكود، ولو لسه مش لاقيه كلّم المكان اللي حجزت فيه.</div></main>';
   var ST = { pending: ['في انتظار التأكيد', 'warn'], confirmed: ['مؤكد', 'ok'], rejected: ['مرفوض', 'no'] };
   var st = ST[b.status] || ST.pending;
   return top('#/') + '<div style="height:66px"></div><main class="sheet narrow"><h2 class="h2">حجز ' + b.code + '</h2>' +
@@ -224,7 +224,7 @@ async function vAdmin() {
     }).length;
   }
   return top('#/') + '<div style="height:66px"></div><main class="sheet narrow"><h2 class="h2">لوحة الإدارة</h2>' +
-    '<p class="hint small">نسخة تجريبية: الحجوزات بتتخزن على المتصفح ده بس، مش على سيرفر.</p>' +
+    '<p class="hint small">الحجوزات بتتحفظ على السيرفر، وأي حجز جديد بيوصل إشعار على إيميل المكان.</p>' +
     '<div class="kpis"><div class="kpi"><b>' + pending.length + '</b><span>في الانتظار</span></div>' +
     '<div class="kpi"><b>' + conf.length + '</b><span>مؤكد</span></div>' +
     '<div class="kpi"><b>' + money(rev) + '</b><span>إيراد مؤكد</span></div></div>' +
