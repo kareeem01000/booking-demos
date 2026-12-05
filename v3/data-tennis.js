@@ -5,7 +5,7 @@ window.VENUE = {
   currency: 'ج.م', phone: '0100 088 9309', whatsapp: '201000889309', email: 'kareeem01000@gmail.com',
   checkIn: 'الموعد', checkOut: '', resWord: 'الملعب', unitWord: 'الموعد', anyRes: 'أي ملعب متاح', slotPlural: 'مواعيد متاحة',
   hours: 'يوميًا · 8 ص إلى 11 م',
-  gallery: [IMG.v_tennis],
+  gallery: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgNDc1IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGY0YTJhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmE4ZjU3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9Ijc2MCIgaGVpZ2h0PSI0NzUiIGZpbGw9InVybCgjZykiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTYiIHN0cm9rZS13aWR0aD0iMyI+PHJlY3QgeD0iMTMwIiB5PSI3MCIgd2lkdGg9IjUwMCIgaGVpZ2h0PSIzNDAiIHJ4PSI0Ii8+PGxpbmUgeDE9IjM4MCIgeTE9IjcwIiB4Mj0iMzgwIiB5Mj0iNDEwIi8+PGxpbmUgeDE9IjEzMCIgeTE9IjE3MCIgeDI9IjYzMCIgeTI9IjE3MCIvPjxsaW5lIHgxPSIxMzAiIHkxPSIzMTAiIHgyPSI2MzAiIHkyPSIzMTAiLz48bGluZSB4MT0iMjU1IiB5MT0iMTcwIiB4Mj0iMjU1IiB5Mj0iMzEwIi8+PGxpbmUgeDE9IjUwNSIgeTE9IjE3MCIgeDI9IjUwNSIgeTI9IjMxMCIvPjwvZz48Y2lyY2xlIGN4PSI2MTAiIGN5PSI5NSIgcj0iMjYiIGZpbGw9IiNkOWYyNGEiIGZpbGwtb3BhY2l0eT0iLjg1Ii8+PC9zdmc+'],
   palette: { bg:'#f3f8f4', surface:'#ffffff', ink:'#12241a', muted:'#5d7a68', brand:'#1d6b3f', brand2:'#2a8f57', accent:'#d3eedd', soft:'#e8f4ec', line:'#d9e8df' },
   amenities: ['ملاعب هارد وطين','إضاءة ليلية','غرف تغيير','إيجار مضارب','ماكينة كور','كافيه'],
   policies: { cancelHours: 8, deposit: 0.25, pay: 'الباقي في النادي', cancel: 'إلغاء أو تغيير الموعد مجاني لحد 8 ساعات قبل الموعد.' },
