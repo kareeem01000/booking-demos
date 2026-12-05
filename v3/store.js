@@ -98,7 +98,44 @@ window.DB = (function () {
     reset: function () { localStorage.removeItem(KEY); mem = null; }
   };
 
-  function api() { return backend || local; }
+
+  /* ---------- Supabase backend (free tier project) ---------- */
+  var SB_URL = 'https://xbwpapatgmssppldfphk.supabase.co';
+  var SB_KEY = 'sb_publishable_Fb5dqtLzPggosBs_nhQuaQ_n9OiNFxZ';
+  function sb(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, opts.headers || {});
+    return fetch(SB_URL + '/rest/v1/' + path, opts).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error(r.status + ' ' + t.slice(0, 120)); });
+      return r.json();
+    });
+  }
+  var remote = {
+    seedRates: local.seedRates,
+    rates: local.rates,
+    list: function (venueId) {
+      var q = 'bookings?select=*&order=created_at.desc';
+      if (venueId) q += '&venue_id=eq.' + encodeURIComponent(venueId);
+      return sb(q);
+    },
+    get: function (c) {
+      var k = String(c || '').toUpperCase().trim();
+      return sb('bookings?select=*&code=eq.' + encodeURIComponent(k)).then(function (rows) { return rows[0] || null; });
+    },
+    create: function (b) {
+      b.code = code();
+      b.status = b.status || 'pending';
+      return sb('bookings', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify(b) })
+        .then(function (rows) { return rows[0]; });
+    },
+    setStatus: function (id, status) {
+      return sb('bookings?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ status: status }) })
+        .then(function (rows) { return rows[0] || null; });
+    },
+    reset: function () {}
+  };
+
+  function api() { return backend || remote; }
   return {
     local: local,
     useBackend: function (b) { backend = b; },
