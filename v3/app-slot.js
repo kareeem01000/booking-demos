@@ -1,4 +1,4 @@
-/* app-slot.js — slot-based booking flow (clinic, court).
+/* app-slot.js (v2: rich home, day strip) — slot-based booking flow (clinic, court).
    Same 7 screens as the hotel flow: search → results → detail → cart → done → track → admin.
    Data comes from window.VENUE (mode:'slot') and persistence goes through store.js. */
 (function () {
@@ -73,24 +73,72 @@ function foot(){
   return '<footer class="foot">صفحة تجريبية لنظام الحجز · الصور والأسماء والتقييمات أمثلة · للتواصل والحجز: <a href="tel:+201000889309" style="color:inherit;font-weight:700"><bdi>' + V.phone + '</bdi></a></footer>';
 }
 
-/* ---------- 1. search ---------- */
+var MENU=V.menu||[], PK=V.packages||[];
+var DSTEPS=[['اختار الخدمة','من القايمة، وشوف المدة والسعر.'],['اختار '+(V.resWord||'الموعد')+' والوقت','وشوف الأوقات المتاحة على طول.'],['أكد الحجز','بعربون صغير، والباقي '+(V.policies.pay||'في المكان').replace(/^الباقي /,'')+'.']];
+var DFAQ=[['أقدر ألغي أو أغيّر الموعد؟',V.policies.cancel],['بدفع إيه وقت الحجز؟','عربون '+Math.round(V.policies.deposit*100)+'% بس. '+V.policies.pay+'.'],['الحجز بيتأكد إزاي؟','بيوصلك رقم حجز، وبنأكد معاك على واتساب.']];
+var STAR='<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.9 6.5 20.2l1.1-6.2L3 9.6l6.3-.9z"/></svg>';
+function waLink(t){return 'https://wa.me/'+V.whatsapp+'?text='+encodeURIComponent(t);}
+function d1(){return iso(addDays(today(),1));}
+(function(){var st=document.createElement('style');st.textContent=[
+'.sx-days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.sx-days::-webkit-scrollbar{display:none}.sx-day{flex:none;min-width:58px;text-align:center;padding:8px 6px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}.sx-day small{display:block;font-size:11.5px;color:var(--muted)}.sx-day b{font-size:17px}.sx-day.on{background:var(--brand);border-color:var(--brand);color:#fff}.sx-day.on small{color:#fff;opacity:.85}',
+'.sx h2{font-family:var(--display);font-size:21px;margin:0 0 4px}.sx>p{margin:0 0 12px;color:var(--muted);font-size:14px}.sx{margin-top:26px}',
+'.sx-qa{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:14px}.sx-qa a{display:flex;justify-content:center;padding:12px 8px;border-radius:99px;font-weight:800;font-size:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);color:var(--ink)}.sx-qa a.p{background:var(--brand);color:#fff;border-color:var(--brand)}.sx-qa a.w{background:#e8f8ee;color:#157a3c;border-color:#bfe8cd}',
+'.sx-menu{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}.sx-mh{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--soft);font-weight:800;color:var(--brand)}',
+'.sx-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.sx-row small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.sx-row b.pr{color:var(--brand);white-space:nowrap}',
+'.sx-row i{font-style:normal;font-size:11px;background:var(--brand);color:#fff;padding:2px 8px;border-radius:99px;margin-inline-start:6px}',
+'.sx-st{display:flex;gap:12px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory;scrollbar-width:none}.sx-st::-webkit-scrollbar{display:none}',
+'.sx-sc{flex:none;width:236px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;text-decoration:none;color:var(--ink)}',
+'.sx-sc .ph{height:120px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand2)) center/cover;margin-bottom:10px;color:#fff;display:grid;place-items:center;font-family:var(--display);font-size:34px}',
+'.sx-sc b{display:block}.sx-sc small{display:block;color:var(--muted);font-size:12.5px;margin:2px 0 6px;line-height:1.6}.sx-tg{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.sx-tg span{font-size:11.5px;background:var(--soft);color:var(--brand);padding:3px 9px;border-radius:99px;font-weight:700}',
+'.sx-sc .nx{font-size:12.5px;font-weight:800;color:var(--brand)}',
+'.sx-pk{display:grid;gap:12px}.sx-pc{border-radius:20px;padding:18px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}.sx-pc h3{margin:0;font-family:var(--display);font-size:20px}.sx-pc b{display:block;margin:2px 0 10px;opacity:.9}.sx-pc ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:5px;font-size:14px}.sx-pc li:before{content:"✓ "}',
+'.sx-pc a{display:inline-block;background:#fff;color:var(--brand);font-weight:800;padding:10px 16px;border-radius:99px;text-decoration:none}',
+'.sx-3{display:grid;gap:10px}.sx-3 div{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}.sx-3 em{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}.sx-3 span{display:block;color:var(--muted);font-size:13.5px}',
+'.sx-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sx-g div{height:130px;border-radius:16px;background-size:cover;background-position:center}',
+'.sx-f details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}.sx-f summary{font-weight:800;cursor:pointer}.sx-f p{margin:8px 0 0;color:var(--muted);font-size:14px}',
+'.sx-cta{margin-top:26px;border-radius:22px;padding:20px;background:var(--ink);color:#fff;text-align:center}.sx-cta h2{font-family:var(--display);margin:0 0 6px}.sx-cta p{margin:0 0 14px;opacity:.85}.sx-cta a{display:inline-block;margin:3px;padding:12px 18px;border-radius:99px;font-weight:800;text-decoration:none;background:#fff;color:var(--ink)}.sx-cta a.w{background:#25d366;color:#053b1a}',
+'.sx-sales{margin-top:18px;border:1.5px dashed var(--brand);border-radius:16px;padding:14px;background:var(--soft);font-size:13.5px;line-height:1.8}.sx-sales b{color:var(--brand)}.sx-sales a{display:inline-block;margin-top:6px;font-weight:800;color:var(--brand)}',
+'.sx-bar{position:fixed;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;z-index:30;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}.sx-bar a{display:flex;justify-content:center;padding:12px 6px;border-radius:99px;font-weight:800;font-size:14px;text-decoration:none;background:var(--soft);color:var(--brand)}.sx-bar a.p{background:var(--brand);color:#fff}.sx-bar a.w{background:#25d366;color:#053b1a}',
+'@media(min-width:720px){.sx-pk{grid-template-columns:1fr 1fr}.sx-3{grid-template-columns:repeat(3,1fr)}.sx-g{grid-template-columns:repeat(4,1fr)}}'
+].join('\n');document.head.appendChild(st);})();
+
 function vSearch(){
-  var d1=iso(addDays(today(),1));
+  var g=V.gallery||[];
+  var groups={},order=[];
+  SVC.forEach(function(s){var k=s.cat||s.menu||'_';if(!groups[k]){groups[k]=[];order.push(k);}groups[k].push(s);});
+  var gname=function(k){var m=(V.menu||[]).concat(V.cats||[]).filter(function(x){return x.id===k;})[0];return m?m.name:'الخدمات والأسعار';};
+  var menu=order.map(function(k){
+    return '<div class="sx-mh">'+esc(gname(k))+'</div>'+groups[k].map(function(s){
+      return '<a class="sx-row" href="#/search?s='+s.id+'&d='+d1()+'&r=any"><div><b>'+esc(s.name)+(s.badge?'<i>'+esc(s.badge)+'</i>':'')+'</b><small>'+(s.dur?s.dur+' دقيقة · ':'')+esc(s.desc||'')+'</small></div><b class="pr">'+money(s.price)+'</b></a>';}).join('');
+  }).join('');
+  var staff=RES.map(function(x){
+    var nx=(x.slots||[]).filter(function(t){return !isPast(d1(),t);})[0]||(x.slots||[])[0]||'';
+    var ph=x.photo?'<div class="ph" style="background-image:url(\''+x.photo+'\')"></div>':'<div class="ph">'+esc(String(x.name).charAt(0))+'</div>';
+    return '<a class="sx-sc" href="#/search?s='+SVC[0].id+'&d='+d1()+'&r='+x.id+'">'+ph+'<b>'+esc(x.name)+'</b><small>'+esc(x.title)+' · '+STAR.replace('class="ic"','class="ic" style="width:12px;height:12px;color:#e0a100"')+x.rating+'</small><div class="sx-tg">'+(x.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div><small>'+esc(x.bio||'')+'</small><span class="nx">أقرب موعد بكرة '+nx+'</span></a>';
+  }).join('');
+  var svOpts=SVC.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' · '+s.dur+' دقيقة · '+money(s.price)+'</option>';}).join('');
   return top('#/')+
-  '<section class="hero"><div class="himg" style="background-image:url(\''+V.gallery[0]+'\')"></div><div class="hshade"></div>'+
+  '<section class="hero"><div class="himg" style="background-image:url(\''+g[0]+'\')"></div><div class="hshade"></div>'+
   '<div class="hin"><span class="kind">'+V.kind+'</span><h1>'+esc(V.name)+'</h1><p class="tag">'+esc(V.tagline)+'</p>'+
-  '<div class="meta"><span class="chip rate"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3l2.7 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.9 6.5 20.2l1.1-6.2L3 9.6l6.3-.9z"/></svg>'+V.rating+' <i>('+V.reviews+')</i></span>'+
-  '<span class="chip">'+esc(V.area)+'</span><span class="chip">'+esc(V.hours)+'</span></div></div></section>'+
-  '<main class="sheet"><h2 class="h2">احجز '+UNIT_WORD+'</h2><p class="hint">اختار الخدمة واليوم، وهنعرض لك الأوقات المتاحة.</p>'+
-  '<div class="card sbox">'+
-    '<label class="fld"><span>الخدمة</span><select id="q_s">'+SVC.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' · '+s.dur+' دقيقة · '+money(s.price)+'</option>';}).join('')+'</select></label>'+
-    '<label class="fld"><span>اليوم</span><input id="q_d" type="date" value="'+d1+'" min="'+iso(today())+'"></label>'+
-    '<label class="fld"><span>'+RES_WORD+'</span><select id="q_r"><option value="any">'+(V.anyRes||('أي '+RES_WORD+' متاح'))+'</option>'+RES.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>';}).join('')+'</select></label>'+
-    '<button class="btn primary wide" data-a="search">اعرض الأوقات المتاحة</button>'+
-    '<p class="hint small">الأسعار تجريبية، ومفيش أي دفع على الصفحة دي.</p>'+
-  '</div>'+
-  '<div class="trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg> '+esc(V.policies.cancel)+' · عربون '+Math.round(V.policies.deposit*100)+'% بس</div>'+
-  foot()+'</main>';
+  '<div class="meta"><span class="chip rate">'+STAR+V.rating+' <i>('+V.reviews+')</i></span><span class="chip">'+esc(V.area)+'</span><span class="chip">'+esc(V.hours)+'</span></div></div></section>'+
+  '<main class="sheet" style="padding-bottom:84px">'+
+  '<div class="sx-qa"><a class="p" href="#/search?s='+SVC[0].id+'&d='+d1()+'&r=any">احجز دلوقتي</a><a class="w" target="_blank" rel="noopener" href="'+waLink('السلام عليكم، حابب أحجز موعد في '+V.name)+'">واتساب</a><a href="tel:+201000889309">اتصل</a></div>'+
+  '<section class="sx"><h2>الخدمات والأسعار</h2><p>اضغط على أي خدمة وشوف المواعيد.</p><div class="sx-menu">'+menu+'</div></section>'+
+  '<section class="sx"><h2>اختار '+esc(RES_WORD)+'</h2><p>اضغط على أي واحد وشوف مواعيده.</p><div class="sx-st">'+staff+'</div></section>'+
+  '<section class="sx"><h2>باقات</h2><div class="sx-pk">'+PK.map(function(p){return '<div class="sx-pc"><h3>'+esc(p.name)+'</h3><b>'+esc(p.price)+'</b><ul>'+p.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul><a target="_blank" rel="noopener" href="'+waLink(p.wa)+'">اسأل على واتساب</a></div>';}).join('')+'</div></section>'+
+  '<section class="sx"><h2>احجز موعدك</h2><p>اختار الخدمة واليوم والخبيرة.</p><div class="card sbox" id="sx-book">'+
+    '<label class="fld"><span>الخدمة</span><select id="q_s">'+svOpts+'</select></label>'+
+    '<label class="fld"><span>اليوم</span><input id="q_d" type="date" value="'+d1()+'" min="'+iso(today())+'"></label>'+
+    '<label class="fld"><span>'+RES_WORD+'</span><select id="q_r"><option value="any">'+(V.anyRes||'أي خبيرة متاحة')+'</option>'+RES.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>';}).join('')+'</select></label>'+
+    '<button class="btn primary wide" data-a="search">اعرض المواعيد المتاحة</button><p class="hint small">الأسعار تجريبية، ومفيش أي دفع على الصفحة دي.</p></div>'+
+  '<div class="trust">'+esc(V.policies.cancel)+' · عربون '+Math.round(V.policies.deposit*100)+'% بس</div></section>'+
+  '<section class="sx"><h2>الحجز في 3 خطوات</h2><div class="sx-3">'+(V.steps||DSTEPS).map(function(s,i){return '<div><em>'+(i+1)+'</em><div style="border:0;padding:0"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div></div>';}).join('')+'</div></section>'+
+  (g.length>1?'<section class="sx"><h2>جولة هنا</h2><div class="sx-g">'+g.map(function(p){return '<div style="background-image:url(\''+p+'\')"></div>';}).join('')+'</div></section>':'')+
+  '<section class="sx sx-f"><h2>أسئلة بنسمعها كتير</h2>'+(V.faq||DFAQ).map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';}).join('')+'</section>'+
+  '<section class="sx-cta"><h2>جاهز تحجز؟</h2><p>احجز من الصفحة أو كلمنا على واتساب.</p><a href="#/search?s='+SVC[0].id+'&d='+d1()+'&r=any">احجز أونلاين</a><a class="w" target="_blank" rel="noopener" href="'+waLink('السلام عليكم، حابب أحجز موعد في '+V.name)+'">واتساب</a></section>'+
+  '<div class="sx-sales"><b>ده نظام حجز جاهز لنشاطك.</b> خدمات وخبيرات ومواعيد وتأكيد على واتساب ولوحة إدارة. <b>300 ج/شهر</b> أو <b>4000 ج مرة واحدة</b>.<br><a target="_blank" rel="noopener" href="'+waLink('السلام عليكم، شفت ديمو نظام حجز المواعيد وعايز أعرف أكتر')+'">اطلبه على واتساب</a></div>'+
+  foot()+'</main>'+
+  '<nav class="sx-bar"><a class="p" href="#/search?s='+SVC[0].id+'&d='+d1()+'&r=any">احجز</a><a class="w" target="_blank" rel="noopener" href="'+waLink('السلام عليكم، حابب أحجز موعد في '+V.name)+'">واتساب</a><a href="tel:+201000889309">اتصل</a></nav>';
 }
 
 /* ---------- 2. results ---------- */
@@ -114,7 +162,7 @@ async function vResults(r){
   }).join('');
   return top('#/')+
   SP+'<main class="sheet narrow"><div class="qbar"><div><b>'+esc(svc.name)+'</b><small>'+fdate(d)+' · '+svc.dur+' دقيقة · '+money(priceOf(svc,list[0]))+'</small></div>'+
-  '<a class="btn ghost sm" href="#/">تعديل</a></div>'+
+  '<a class="btn ghost sm" href="#/">تعديل</a></div>'+'<div class="sx-days">'+[0,1,2,3,4,5,6,7].map(function(n){var dd=addDays(today(),n),k=iso(dd);return '<a class="sx-day'+(k===d?' on':'')+'" href="#/search?s='+svc.id+'&d='+k+'&r='+rid+'"><small>'+(n===0?'النهاردة':DF[dd.getDay()])+'</small><b>'+dd.getDate()+'</b><small>'+MF[dd.getMonth()]+'</small></a>';}).join('')+'</div>'+
   '<p class="hint small">'+total+' '+(V.slotPlural||'مواعيد متاحة')+' في اليوم ده</p>'+
   (total?body:'<div class="card empty">مفيش أوقات متاحة في اليوم ده. جرّب يوم تاني.</div>')+
   foot()+'</main>';
@@ -328,3 +376,4 @@ window.addEventListener('hashchange',render);
 if(!location.hash)location.hash='#/';
 render();
 })();
+
