@@ -2,7 +2,7 @@ window.VENUE = {
   id: 'vn_clinic_ebtesama', slug: 'dental', mode: 'slot', kind: 'عيادة أسنان', name: 'عيادة ابتسامة',
   tagline: 'طب وتجميل الأسنان بأحدث الأجهزة',
   city: 'مدينة تجريبية', area: 'المعادي', rating: 4.9, reviews: 540,
-  currency: 'ج.م', phone: '0100 000 0000', whatsapp: '201000000000',
+  currency: 'ج.م', phone: '0100 088 9309', whatsapp: '201000889309',
   email: 'kareeem01000@gmail.com',
   checkIn: 'الموعد', checkOut: '', resWord: 'الطبيب', unitWord: 'الموعد', anyRes: 'أي دكتور متاح', hours: 'السبت للخميس · 10 ص إلى 8 م',
   gallery: [IMG.dental],
