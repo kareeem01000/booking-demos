@@ -1,0 +1,12 @@
+/* slot-vertical extras (clinic, court) — kept separate from v3.css */
+.tgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tslot{display:inline-flex;align-items:center;justify-content:center;min-width:66px;padding:9px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.tslot.on{border-color:var(--brand);color:var(--brand);background:var(--soft)}
+.tslot.off{color:#b7c1c6;background:#f4f6f6;border-style:dashed;text-decoration:line-through}
+.who{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.wimg{width:52px;height:52px;border-radius:14px;background-size:cover;background-position:center;background-color:var(--soft);flex:none}
+.avt{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+  display:grid;place-items:center;font-family:'El Messiri',sans-serif;font-size:20px;font-weight:700;flex:none}
+.wn b{display:block;font-size:15px}
+.wn small{color:var(--muted);font-size:12.5px}
