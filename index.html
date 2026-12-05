@@ -10,38 +10,38 @@ html,body{margin:0;padding:0}
 body{font-family:'Tajawal',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 h1,h2,h3{font-family:'El Messiri','Tajawal',sans-serif;margin:0;line-height:1.35}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
-header.top{padding:26px 0 6px}
+header.top{padding:24px 0 4px}
 .brand{display:flex;align-items:center;gap:10px}
 .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-family:'El Messiri';font-weight:700;font-size:19px;box-shadow:0 6px 16px rgba(20,81,63,.25)}
 .brand b{font-family:'El Messiri';font-size:19px}
 .brand small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:-2px}
-.hero{margin:20px 0 0}
-.hero h1{font-size:clamp(23px,6.2vw,32px)}
-.hero p{color:var(--muted);margin:10px 0 0;font-size:14.5px}
-.sec{margin-top:32px}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.sec-head h2{font-size:16.5px}
+.hero{margin:16px 0 0}
+.hero h1{font-size:clamp(22px,5.8vw,30px)}
+.hero p{color:var(--muted);margin:8px 0 0;font-size:14px}
+.search{margin-top:16px;position:sticky;top:0;background:var(--bg);padding:10px 0 12px;z-index:5}
+.search input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:15px;color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(20,81,63,.10)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 4px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.sec{margin-top:22px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.sec-head h2{font-size:15px;color:var(--ink)}
 .sec-head span{font-size:12px;color:var(--muted)}
-.cards{display:grid;gap:14px}
-.card{position:relative;display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(20,26,31,.05)}
-.card .ph{height:130px;background-size:cover;background-position:center;background-color:#ddd;position:relative}
-.card .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.40))}
-.card .body{padding:14px 16px 16px}
-.card h3{font-size:17px}
-.card p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
-.chip{position:absolute;top:12px;inset-inline-start:12px;z-index:2;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--brand);border:1px solid rgba(255,255,255,.7)}
-.chip.new{background:var(--gold);color:#fff;border-color:transparent}
-.chip.soon{background:rgba(255,255,255,.94);color:#8a6a1f}
-.chip.todo{background:rgba(255,255,255,.94);color:var(--muted)}
-.card.ready{border-color:rgba(20,81,63,.35);box-shadow:0 10px 26px rgba(20,81,63,.13)}
-.cta{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;color:var(--brand);font-size:14px}
-.card.dim .ph{filter:grayscale(.55) brightness(.94)}
-.old{margin-top:10px;font-size:12px;color:var(--muted)}
-.old a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px;text-decoration:none;color:inherit;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row:active{background:#faf9f6}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--brand)}
+.row .tx{flex:1;min-width:0}
+.row b{display:block;font-size:15px}
+.row small{color:var(--muted);font-size:12.5px}
+.row .arw{color:#b9b3a8;font-size:16px}
 .note{margin-top:26px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--muted)}
 .note b{color:var(--ink)}
-footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12px}
-@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}.card.ready{grid-column:auto}.card.ready .ph{height:200px}}
+.empty{padding:22px 16px;text-align:center;color:var(--muted);font-size:14px}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12px}
 </style></head><body>
 <div class="wrap">
   <header class="top">
@@ -49,68 +49,73 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12px}
   </header>
 
   <div class="hero">
-    <h1>نظام حجز أونلاين كامل، لكل نشاط</h1>
-    <p>نفس النظام في كل نشاط: بحث بالتواريخ والعدد، نتائج مرتبة بفلاتر، صفحة تفاصيل، سلة بملخص السعر والعربون، تأكيد بكود، متابعة الحجز، وشاشة إدارة. اختار نشاط وجرّب من موبايلك.</p>
+    <h1>نظام حجز أونلاين لكل نشاط</h1>
+    <p>نفس النظام في كل نوع: بحث بالمواعيد، أوقات متاحة، تأكيد بكود، متابعة الحجز، وشاشة إدارة. اختار النشاط وجرّب من موبايلك.</p>
   </div>
 
-  <section class="sec">
-    <div class="sec-head"><h2>جاهز للتجربة الآن</h2><span>6 أنشطة</span></div>
-    <div class="cards">
-      <a class="card ready" href="v3/hotel.html">
-        <div class="ph" data-img="hotel"><span class="chip new">النسخة الجديدة 3</span></div>
-        <div class="body">
-          <h3>فندق</h3>
-          <p>غرف بأسعار ومتاح يوميًا، تفاصيل الغرفة وسياسة الإلغاء، عربون 25%، وشاشة إدارة بتقويم إشغال.</p>
-          <div class="cta">جرّب الحجز ←</div>
-        </div>
-      </a>
-      <a class="card ready" href="v3/clinic.html">
-        <div class="ph" data-img="dental"><span class="chip new">النسخة الجديدة 3</span></div>
-        <div class="body">
-          <h3>عيادة أسنان</h3>
-          <p>اختار الخدمة واليوم، شوف مواعيد كل دكتور، احجز، وتابع. الإدارة عندها جدول اليوم لكل دكتور.</p>
-          <div class="cta">جرّب الحجز ←</div>
-        </div>
-      </a>
-      <a class="card ready" href="v3/salon.html">
-        <div class="ph" data-img="salon"><span class="chip new">النسخة الجديدة 3</span></div>
-        <div class="body">
-          <h3>صالون</h3>
-          <p>خدمات شعر ومكياج بمواعيد لكل خبيرة، وعربون صغير، وإدارة بمواعيد اليوم.</p>
-          <div class="cta">جرّب الحجز ←</div>
-        </div>
-      </a>
-      <a class="card ready" href="v3/gym.html">
-        <div class="ph" data-img="gym"><span class="chip new">النسخة الجديدة 3</span></div>
-        <div class="body">
-          <h3>جيم</h3>
-          <p>حصة يومية أو تدريب شخصي أو كلاس، محجوز بالساعة على القاعة اللي تختارها.</p>
-          <div class="cta">جرّب الحجز ←</div>
-        </div>
-      </a>
-      <a class="card ready" href="v3/court.html">
-        <div class="ph" data-img="court"><span class="chip new">النسخة الجديدة 3</span></div>
-        <div class="body">
-          <h3>ملاعب بادل وكورة</h3>
-          <p>ثلاث ملاعب بأسعار مختلفة، حجز بالساعة، والأوقات المحجوزة بتتقفل لوحدها.</p>
-          <div class="cta">جرّب الحجز ←</div>
-        </div>
-      </a>
-      <a class="card ready" href="v3/resto.html">
-        <div class="ph" data-img="resto"><span class="chip new">النسخة الجديدة 3</span></div>
-        <div class="body">
-          <h3>مطعم</h3>
-          <p>احجز طاولة بالعدد والمكان والوقت، من غير دفع مقدم، والإدارة شايفة كل طاولة.</p>
-          <div class="cta">جرّب الحجز ←</div>
-        </div>
-      </a>
-    </div>
-  </section>
+  <div class="search">
+    <input id="q" type="search" placeholder="دوّر على نشاط… مثال: عيادة، صالون، ملاعب" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
 
-  <div class="note"><b>ملاحظة:</b> كل الأسماء والأسعار والصور تجريبية، ومفيش أي دفع حقيقي. حجوزات النسخة الجديدة بتتحفظ على السيرفر وبيوصل إشعار على إيميل المكان.</div>
+  <div id="list"></div>
 
+  <div class="note"><b>ملاحظة:</b> كل الأسماء والأسعار والصور تجريبية، ومفيش أي دفع حقيقي. الحجوزات بتتحفظ على السيرفر، وأي حجز جديد بيوصل إشعار على إيميل المكان.</div>
   <footer>نظام حجز · نسخة تجريبية للعرض</footer>
 </div>
-<script src="img-hotel.js"></script><script src="img-dental.js"></script><script src="img-salon.js"></script><script src="img-gym.js"></script><script src="img-court.js"></script><script src="img-resto.js"></script>
-<script>document.querySelectorAll("[data-img]").forEach(function(a){a.style.backgroundImage="url("+IMG[a.dataset.img]+")"})</script>
+<script>
+var CATALOG = [
+  { n:'عيادة أسنان',        c:'صحة وعيادات', d:'خدمة ودكتور وموعد',        h:'v3/clinic.html' },
+  { n:'عيادة جلدية',        c:'صحة وعيادات', d:'جلد وليزر وتجميل',         h:'v3/book.html?v=derma' },
+  { n:'عيادة أطفال',        c:'صحة وعيادات', d:'كشف ومتابعة وتطعيم',       h:'v3/book.html?v=peds' },
+  { n:'عيادة عيون',         c:'صحة وعيادات', d:'كشف نظر وشبكية',           h:'v3/book.html?v=ophtha' },
+  { n:'عيادة نساء وتوليد',  c:'صحة وعيادات', d:'متابعة حمل وسونار',        h:'v3/book.html?v=obgyn' },
+  { n:'علاج طبيعي',         c:'صحة وعيادات', d:'تأهيل ومساج علاجي',        h:'v3/book.html?v=physio' },
+  { n:'عيادة بيطرية',       c:'صحة وعيادات', d:'كشف وتطعيم للحيوانات',     h:'v3/book.html?v=vet' },
+  { n:'معمل تحاليل وأشعة',  c:'صحة وعيادات', d:'تحاليل وأشعة بمواعيد',     h:'v3/book.html?v=lab' },
+  { n:'صالون نسائي',        c:'جمال وعناية', d:'شعر ومكياج وعناية',        h:'v3/salon.html' },
+  { n:'صالون رجالي',        c:'جمال وعناية', d:'قص وحلاقة وتنظيف بشرة',    h:'v3/book.html?v=barber' },
+  { n:'جيم',                c:'رياضة وملاعب', d:'حصة أو تدريب شخصي',        h:'v3/gym.html' },
+  { n:'ملاعب بادل وكورة',   c:'رياضة وملاعب', d:'حجز بالساعة',              h:'v3/court.html' },
+  { n:'مطعم',               c:'أكل وكافيهات', d:'حجز طاولة بالعدد والوقت',  h:'v3/resto.html' },
+  { n:'فندق',               c:'سكن وإقامة',   d:'غرف بأسعار ومتاح يومي',    h:'v3/hotel.html' }
+];
+var COLORS = {'صحة وعيادات':'#0e7f8f','جمال وعناية':'#8c2f5a','رياضة وملاعب':'#3f5d2a','أكل وكافيهات':'#7a4a1e','سكن وإقامة':'#14513f','مناسبات':'#8a6a1f','سيارات':'#2f4858','خدمات':'#5c4b8a','تعليم وأعمال':'#0f5c8c'};
+var state = { q:'', cat:'الكل' };
+function renderChips(){
+  var cats = ['الكل'].concat(Object.keys(CATALOG.reduce(function(a,x){a[x.c]=1;return a;},{})));
+  document.getElementById('chips').innerHTML = cats.map(function(c){
+    return '<button class="chip'+(state.cat===c?' on':'')+'" data-cat="'+c+'">'+c+'</button>';
+  }).join('');
+}
+function render(){
+  var q = state.q.trim();
+  var items = CATALOG.filter(function(x){
+    if (state.cat !== 'الكل' && x.c !== state.cat) return false;
+    if (!q) return true;
+    return (x.n+' '+x.c+' '+x.d).indexOf(q) > -1;
+  });
+  var groups = {};
+  items.forEach(function(x){ (groups[x.c] = groups[x.c] || []).push(x); });
+  var html = '';
+  Object.keys(groups).forEach(function(c){
+    html += '<section class="sec"><div class="sec-head"><h2>'+c+'</h2><span>'+groups[c].length+'</span></div><div class="rows">';
+    groups[c].forEach(function(x){
+      html += '<a class="row" href="'+x.h+'"><span class="dot" style="background:'+(COLORS[c]||'#14513f')+'"></span>'+
+        '<span class="tx"><b>'+x.n+'</b><small>'+x.d+'</small></span><span class="arw">←</span></a>';
+    });
+    html += '</div></section>';
+  });
+  if (!items.length) html = '<div class="rows"><div class="empty">مفيش نشاط بالاسم ده.</div></div>';
+  document.getElementById('list').innerHTML = html;
+}
+document.getElementById('chips').addEventListener('click', function(e){
+  var b = e.target.closest('[data-cat]'); if (!b) return;
+  state.cat = b.getAttribute('data-cat'); renderChips(); render();
+});
+document.getElementById('q').addEventListener('input', function(e){
+  state.q = e.target.value; render();
+});
+renderChips(); render();
+</script>
 </body></html>
