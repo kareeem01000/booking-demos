@@ -23,19 +23,3 @@
 <script src="../img-v1.js"></script>
 <script src="store.js"></script><script src="data-peds.js"></script><script src="app-slot.js"></script>
 </body></html>
-    (function next() {
-      if (i >= srcs.length) return finish();
-      load(srcs[i++], next);
-    })();
-    function finish() {
-      var IM = window.IMG || {};
-      V.gallery = (V.gallery || []).map(function (k) { return IM[k] || ''; }).filter(Boolean);
-      (V.resources || []).forEach(function (r) { r.photo = r.photo ? (IM[r.photo] || null) : null; });
-      (V.units || []).forEach(function (u) { u.photo = u.photo ? (IM[u.photo] || '') : ''; });
-      window.VENUE = V;
-      load('store.js', function () { load(V.engine === 'stay' ? 'app.js' : 'app-slot.js', function () {}); });
-    }
-  });
-})();
-</script>
-</body></html>
