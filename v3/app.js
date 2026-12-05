@@ -166,8 +166,8 @@ function vCart() {
     '<button class="btn primary" data-a="confirm">أكّد الحجز</button></div></div>';
 }
 
-function vDone(r) {
-  var code = (r.path.split('/')[2] || '').toUpperCase(), b = DB.get(code);
+async function vDone(r) {
+  var code = (r.path.split('/')[2] || '').toUpperCase(), b = await DB.get(code);
   if (!b) return '<main class="sheet"><p class="hint">الحجز مش موجود على الجهاز ده.</p></main>';
   return top('#/') + '<div style="height:66px"></div><main class="sheet narrow"><div class="okh"><div class="okc">' +
     '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>' +
@@ -186,7 +186,7 @@ function vDone(r) {
     '<p class="mail hint small" id="mail"></p>' + foot() + '</main>';
 }
 
-function vTrack(r) {
+async function vTrack(r) {
   var code = (r.path.split('/')[2] || '').toUpperCase();
   if (!code) {
     return top('#/') + '<div style="height:66px"></div><main class="sheet narrow"><h2 class="h2">تتبّع حجزك</h2>' +
@@ -194,7 +194,7 @@ function vTrack(r) {
       '<label class="fld"><span>رقم الحجز</span><input id="t_code" placeholder="مثال: H4V5L9" style="text-transform:uppercase"></label>' +
       '<button class="btn primary wide" data-a="track">اعرض الحجز</button></div>' + foot() + '</main>';
   }
-  var b = DB.get(code);
+  var b = await DB.get(code);
   if (!b) return top('#/track') + '<div style="height:66px"></div><main class="sheet narrow"><div class="card empty">مفيش حجز بالرقم ده على الجهاز. الحجوزات في الديمو محفوظة على المتصفح اللي اتعمل عليه الحجز.</div></main>';
   var ST = { pending: ['في انتظار التأكيد', 'warn'], confirmed: ['مؤكد', 'ok'], rejected: ['مرفوض', 'no'] };
   var st = ST[b.status] || ST.pending;
@@ -212,8 +212,8 @@ function vTrack(r) {
     '<p class="hint small">الحالة بتتحدث من لوحة الإدارة على نفس الجهاز.</p>' + foot() + '</main>';
 }
 
-function vAdmin() {
-  var all = DB.list(V.id);
+async function vAdmin() {
+  var all = (await DB.list(V.id)) || [];
   var pending = all.filter(function (b) { return b.status === 'pending'; });
   var conf = all.filter(function (b) { return b.status === 'confirmed'; });
   var rev = conf.reduce(function (s, b) { return s + b.total; }, 0);
@@ -248,15 +248,15 @@ function vAdmin() {
     '<button class="btn ghost wide" data-a="reset">رجّع بيانات المثال</button>' + foot() + '</main>';
 }
 
-function render() {
+async function render() {
   var r = route(), h;
   if (r.path === '/' || r.path === '') h = vSearch();
   else if (r.path === '/search') h = vResults(r);
   else if (r.path.indexOf('/unit/') === 0) h = vUnit(r);
   else if (r.path === '/cart') h = vCart();
-  else if (r.path.indexOf('/done/') === 0) h = vDone(r);
-  else if (r.path.indexOf('/track') === 0) h = vTrack(r);
-  else if (r.path === '/admin') h = vAdmin();
+  else if (r.path.indexOf('/done/') === 0) h = await vDone(r);
+  else if (r.path.indexOf('/track') === 0) h = await vTrack(r);
+  else if (r.path === '/admin') h = await vAdmin();
   else h = vSearch();
   root.innerHTML = h;
   window.scrollTo(0, 0);
@@ -264,7 +264,7 @@ function render() {
   if (s && sessionStorage.getItem('bk_mail')) { s.textContent = sessionStorage.getItem('bk_mail'); sessionStorage.removeItem('bk_mail'); }
 }
 
-document.addEventListener('click', function (e) {
+document.addEventListener('click', async function (e) {
   var t = e.target.closest('[data-a]');
   if (!t) return;
   var a = t.getAttribute('data-a');
@@ -283,7 +283,7 @@ document.addEventListener('click', function (e) {
     if (name.length < 3) { err.textContent = 'اكتب الاسم بالكامل'; return; }
     if (!/^01[0-9]{9}$/.test(ph)) { err.textContent = 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01'; return; }
     var u = V.units.filter(function (x) { return x.id === c.unit; })[0], qt = quote(c.unit, c.from, c.to);
-    var b = DB.create({ venue_id: V.id, unit_id: u.id, unit_name: u.name, guest_name: name, guest_phone: ph, guest_email: em, notes: nt, start_date: c.from, end_date: c.to, guests: c.g, nights: qt.n, total: qt.total, deposit: qt.dep, fees: qt.fees, tax: qt.tax, nights_total: qt.sum });
+    var b = await DB.create({ venue_id: V.id, unit_id: u.id, unit_name: u.name, guest_name: name, guest_phone: ph, guest_email: em, notes: nt, start_date: c.from, end_date: c.to, guests: c.g, nights: qt.n, total: qt.total, deposit: qt.dep, fees: qt.fees, tax: qt.tax, nights_total: qt.sum });
     sessionStorage.removeItem('bk_cart');
     mail(b);
     go('/done/' + b.code);
@@ -291,10 +291,10 @@ document.addEventListener('click', function (e) {
     var v = (q('#t_code').value || '').trim().toUpperCase();
     if (v) go('/track/' + v);
   } else if (a === 'st') {
-    DB.setStatus(t.getAttribute('data-id'), t.getAttribute('data-s'));
+    await DB.setStatus(t.getAttribute('data-id'), t.getAttribute('data-s'));
     render();
   } else if (a === 'reset') {
-    if (confirm('هيتمسح كل الحجوزات المحفوظة على المتصفح ده. نكمل؟')) { DB.reset(); DB.seedRates(V, V.units); render(); }
+    if (confirm('هيتمسح كل الحجوزات من قاعدة البيانات؟')) { await DB.reset(); render(); }
   } else if (a === 'ics') {
     ics(t.getAttribute('data-code'));
   }
