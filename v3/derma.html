@@ -1,0 +1,63 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="v3.css"><link rel="stylesheet" href="slot.css"><title>نظام حجز أونلاين لعيادات الجلدية</title>
+<meta name="description" content="كشف وليزر وتجميل بمواعيد.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="نظام حجز أونلاين">
+<meta property="og:title" content="نظام حجز أونلاين لعيادات الجلدية">
+<meta property="og:description" content="كشف وليزر وتجميل بمواعيد.">
+<meta property="og:url" content="https://kareeem01000.github.io/booking-demos/v3/derma.html">
+<meta property="og:image" content="https://kareeem01000.github.io/booking-demos/og/derma.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="نظام حجز أونلاين لعيادات الجلدية">
+<meta name="twitter:description" content="كشف وليزر وتجميل بمواعيد.">
+<meta name="twitter:image" content="https://kareeem01000.github.io/booking-demos/og/derma.jpg">
+</head>
+<body><div id="app"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var vid = 'derma';
+  function load(src, cb) {
+    var s = document.createElement('script');
+    s.src = src; s.onload = cb; s.onerror = cb;
+    document.body.appendChild(s);
+  }
+  load('verticals.js', function () {
+    var V = window.VERTICALS && window.VERTICALS[vid];
+    if (!V) {
+      document.getElementById('app').innerHTML = '<main class="sheet"><div class="card empty">النشاط ده مش موجود.</div></main>';
+      return;
+    }
+    var keys = {}, srcs = [];
+    (V.gallery || []).forEach(function (k) { keys[k] = 1; });
+    (V.resources || []).forEach(function (r) { if (r.photo) keys[r.photo] = 1; });
+    (V.units || []).forEach(function (u) { if (u.photo) keys[u.photo] = 1; });
+    Object.keys(keys).forEach(function (k) {
+      var GRP={derma:1,peds:1,ophtha:1,obgyn:1,physio:2,vet:2,lab:2,barber:2,spa:3,academy:3,trainer:3,tennis:3,cafe:4,gaming:4,hall:4,chalet:4};
+      var src = k.indexOf('v_') === 0 ? ('../img-v' + (GRP[k.slice(2)]||1) + '.js') : (/2$/.test(k) ? '../img-more.js' : '../img-' + k + '.js');
+      if (srcs.indexOf(src) < 0) srcs.push(src);
+    });
+    var i = 0;
+    (function next() {
+      if (i >= srcs.length) return finish();
+      load(srcs[i++], next);
+    })();
+    function finish() {
+      var IM = window.IMG || {};
+      V.gallery = (V.gallery || []).map(function (k) { return IM[k] || ''; }).filter(Boolean);
+      (V.resources || []).forEach(function (r) { r.photo = r.photo ? (IM[r.photo] || null) : null; });
+      (V.units || []).forEach(function (u) { u.photo = u.photo ? (IM[u.photo] || '') : ''; });
+      window.VENUE = V;
+      load('store.js', function () { load(V.engine === 'stay' ? 'app.js' : 'app-slot.js', function () {}); });
+    }
+  });
+})();
+</script>
+</body></html>
