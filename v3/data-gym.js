@@ -2,7 +2,7 @@ window.VENUE = {
   id: 'vn_gym_quwa', slug: 'gym', mode: 'slot', kind: 'جيم', name: 'جيم القوة',
   tagline: 'أوزان وكارديو وتدريب شخصي، بمواعيد تحجزها من موبايلك',
   city: 'مدينة تجريبية', area: 'المعادي', rating: 4.6, reviews: 196,
-  currency: 'ج.م', phone: '0100 000 0000', whatsapp: '201000000000', email: 'kareeem01000@gmail.com',
+  currency: 'ج.م', phone: '0100 088 9309', whatsapp: '201000889309', email: 'kareeem01000@gmail.com',
   checkIn: 'الموعد', checkOut: '', resWord: 'القاعة', unitWord: 'الموعد', anyRes: 'أي قاعة متاحة', slotPlural: 'مواعيد متاحة',
   hours: 'يوميًا · 7 ص إلى 11 م',
   gallery: [IMG.gym, IMG.gym2],
