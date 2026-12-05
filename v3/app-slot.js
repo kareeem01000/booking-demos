@@ -139,7 +139,7 @@ async function vUnit(r){
   '<h4 class="sect">السعر</h4><div class="card sum">'+
     '<div><span>'+esc(svc.name)+'</span><b>'+money(price)+'</b></div>'+
     '<div class="tot"><span>الإجمالي</span><b>'+money(price)+'</b></div>'+
-    '<div class="dep"><span>العربون المطلوب دلوقتي ('+Math.round(V.policies.deposit*100)+'%)</span><b>'+money(dep)+'</b></div>'+
+    ((price>0)?'<div class="dep"><span>العربون المطلوب دلوقتي ('+Math.round(V.policies.deposit*100)+'%)</span><b>'+money(dep)+'</b></div>':'<div class="dep"><span>العربون</span><b>بدون دفع مقدم</b></div>')+
     '<p class="hint small">'+esc(V.policies.pay)+'</p>'+
   '</div>'+foot()+'</div></main>'+
   '<div class="dock"><div class="dk"><div class="dsum"><b>'+money(price)+'</b><small>'+fdate(d)+' · '+esc(t)+'</small></div>'+
@@ -165,7 +165,7 @@ function vCart(){
   '<h4 class="sect">تفصيل السعر</h4><div class="card sum">'+
     '<div><span>'+esc(svc.name)+'</span><b>'+money(price)+'</b></div>'+
     '<div class="tot"><span>الإجمالي</span><b>'+money(price)+'</b></div>'+
-    '<div class="dep"><span>العربون دلوقتي ('+Math.round(V.policies.deposit*100)+'%)</span><b>'+money(dep)+'</b></div>'+
+    ((price>0)?'<div class="dep"><span>العربون دلوقتي ('+Math.round(V.policies.deposit*100)+'%)</span><b>'+money(dep)+'</b></div>':'<div class="dep"><span>العربون</span><b>بدون دفع مقدم</b></div>')+
     '<p class="hint small">'+esc(V.policies.pay)+' · '+esc(V.policies.cancel)+' <em>افتراضي للديمو</em></p>'+
   '</div>'+
   '<p class="hint small" id="cerr"></p>'+foot()+'</main>'+
