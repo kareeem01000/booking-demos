@@ -125,8 +125,8 @@ function vSearch(){
   '<div class="sx-qa"><a class="p" href="#/search?s='+SVC[0].id+'&d='+d1()+'&r=any">احجز دلوقتي</a><a class="w" target="_blank" rel="noopener" href="'+waLink('السلام عليكم، حابب أحجز موعد في '+V.name)+'">واتساب</a><a href="tel:+201000889309">اتصل</a></div>'+
   '<section class="sx"><h2>'+(SVC.some(function(s){return s.price;})?'الخدمات والأسعار':'اختار نوع الحجز')+'</h2><p>اضغط على أي اختيار وشوف المواعيد المتاحة.</p><div class="sx-menu">'+menu+'</div></section>'+
   '<section class="sx"><h2>اختار '+esc(RES_WORD)+'</h2><p>اضغط على أي واحد وشوف مواعيده.</p><div class="sx-st">'+staff+'</div></section>'+
-  '<section class="sx"><h2>باقات</h2><div class="sx-pk">'+PK.map(function(p){return '<div class="sx-pc"><h3>'+esc(p.name)+'</h3><b>'+esc(p.price)+'</b><ul>'+p.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul><a target="_blank" rel="noopener" href="'+waLink(p.wa)+'">اسأل على واتساب</a></div>';}).join('')+'</div></section>'+
-  '<section class="sx"><h2>احجز موعدك</h2><p>اختار الخدمة واليوم والخبيرة.</p><div class="card sbox" id="sx-book">'+
+  (PK.length?'<section class="sx"><h2>باقات</h2><div class="sx-pk">'+PK.map(function(p){return '<div class="sx-pc"><h3>'+esc(p.name)+'</h3><b>'+esc(p.price)+'</b><ul>'+p.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul><a target="_blank" rel="noopener" href="'+waLink(p.wa)+'">اسأل على واتساب</a></div>';}).join('')+'</div></section>':'')+
+  '<section class="sx"><h2>احجز موعدك</h2><p>اختار الخدمة واليوم و'+esc(RES_WORD)+'.</p><div class="card sbox" id="sx-book">'+
     '<label class="fld"><span>الخدمة</span><select id="q_s">'+svOpts+'</select></label>'+
     '<label class="fld"><span>اليوم</span><input id="q_d" type="date" value="'+d1()+'" min="'+iso(today())+'"></label>'+
     '<label class="fld"><span>'+RES_WORD+'</span><select id="q_r"><option value="any">'+(V.anyRes||'أي خبيرة متاحة')+'</option>'+RES.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>';}).join('')+'</select></label>'+
