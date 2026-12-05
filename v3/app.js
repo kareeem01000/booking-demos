@@ -301,11 +301,10 @@ document.addEventListener('click', async function (e) {
 });
 
 function mail(b) {
-  var body = { _subject: 'حجز جديد: ' + V.name + ' (' + b.code + ')', 'رقم الحجز': b.code, 'الاسم': b.guest_name, 'الموبايل': b.guest_phone, 'الإيميل': b.guest_email || '-', 'الغرفة': b.unit_name, 'الدخول': b.start_date, 'الخروج': b.end_date, 'الليالي': b.nights, 'الضيوف': b.guests, 'الإجمالي': money(b.total), 'العربون': money(b.deposit), 'ملاحظات': b.notes || '-' };
-  fetch('https://formsubmit.co/ajax/' + V.email, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-    .then(function () { sessionStorage.setItem('bk_mail', 'اتبعت إشعار بالحجز على إيميل المكان.'); var m = q('#mail'); if (m) m.textContent = sessionStorage.getItem('bk_mail'); })
-    .catch(function () { sessionStorage.setItem('bk_mail', 'مقدرناش نبعت الإيميل دلوقتي. الحجز اتسجل، كمّل بالواتساب.'); var m = q('#mail'); if (m) m.textContent = sessionStorage.getItem('bk_mail'); });
+  /* The notification email is sent by the database itself on insert, so it never
+     depends on this page or the browser being open. */
+  sessionStorage.setItem('bk_mail', 'الحجز اتسجل، والإشعار اتبعت على إيميل المكان.');
+  var m = q('#mail'); if (m) m.textContent = sessionStorage.getItem('bk_mail');
 }
 function ics(code) {
   var b = DB.get(code); if (!b) return;
