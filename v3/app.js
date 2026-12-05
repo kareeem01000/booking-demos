@@ -44,11 +44,14 @@ function top(back) {
   return '<header class="top"><a class="tb" href="' + (back || '#/') + '" aria-label="رجوع">' +
     '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>' +
     '<span class="tn">' + esc(V.name) + '</span>' +
+    '<a class="tb" href="tel:+201000889309" aria-label="اتصال">'+
+    '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5c0-1 1-2 2-2h2l2 5-2 1c1 3 3 5 6 6l1-2 5 2v2c0 1-1 2-2 2C10 21 3 14 3 6z"/></svg></a>' +
+    
     '<a class="tb" target="_blank" rel="noopener" href="https://wa.me/' + V.whatsapp + '" aria-label="واتساب">' +
     '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a></header>';
 }
 function foot() {
-  return '<footer class="foot">صفحة تجريبية لنظام الحجز · الصور والأسماء والتقييمات والأرقام كلها أمثلة · <bdi>' + V.phone + '</bdi></footer>';
+  return '<footer class="foot">صفحة تجريبية لنظام الحجز · الصور والأسماء والتقييمات أمثلة · للتواصل والحجز: <a href="tel:+201000889309" style="color:inherit;font-weight:700"><bdi>' + V.phone + '</bdi></a></footer>';
 }
 
 function vSearch() {
