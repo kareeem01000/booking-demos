@@ -2,7 +2,7 @@ window.VENUE = {
   id: 'vn_resto_dar', slug: 'resto', mode: 'slot', kind: 'مطعم', name: 'مطعم الدار',
   tagline: 'أكل بيتي على أصوله، وطاولة بتحجزها قبل ما تخرج',
   city: 'مدينة تجريبية', area: 'الزمالك', rating: 4.7, reviews: 733,
-  currency: 'ج.م', phone: '0100 000 0000', whatsapp: '201000000000', email: 'kareeem01000@gmail.com',
+  currency: 'ج.م', phone: '0100 088 9309', whatsapp: '201000889309', email: 'kareeem01000@gmail.com',
   checkIn: 'الموعد', checkOut: '', resWord: 'المكان', unitWord: 'الطاولة', anyRes: 'أي مكان متاح', slotPlural: 'مواعيد متاحة',
   hours: 'يوميًا · 1 م إلى 12 ص',
   gallery: [IMG.resto, IMG.resto2],
