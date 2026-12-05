@@ -1,0 +1,27 @@
+name: og-images
+on:
+  push:
+    paths:
+      - 'images64/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode all base64 files into og/*.jpg
+        run: |
+          mkdir -p og
+          for f in images64/*.b64; do
+            base64 -d "$f" > "og/$(basename "$f" .b64).jpg"
+          done
+          ls -la og
+      - name: Commit the images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add og
+          git commit -m "Add decoded OG images from base64" || exit 0
+          git push
