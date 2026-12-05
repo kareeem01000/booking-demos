@@ -108,8 +108,8 @@ function vSearch(){
   SVC.forEach(function(s){var k=s.cat||s.menu||'_';if(!groups[k]){groups[k]=[];order.push(k);}groups[k].push(s);});
   var gname=function(k){var m=(V.menu||[]).concat(V.cats||[]).filter(function(x){return x.id===k;})[0];return m?m.name:'الخدمات والأسعار';};
   var menu=order.map(function(k){
-    return '<div class="sx-mh">'+esc(gname(k))+'</div>'+groups[k].map(function(s){
-      return '<a class="sx-row" href="#/search?s='+s.id+'&d='+d1()+'&r=any"><div><b>'+esc(s.name)+(s.badge?'<i>'+esc(s.badge)+'</i>':'')+'</b><small>'+(s.dur?s.dur+' دقيقة · ':'')+esc(s.desc||'')+'</small></div><b class="pr">'+money(s.price)+'</b></a>';}).join('');
+    return (order.length>1?'<div class="sx-mh">'+esc(gname(k))+'</div>':'')+groups[k].map(function(s){
+      return '<a class="sx-row" href="#/search?s='+s.id+'&d='+d1()+'&r=any"><div><b>'+esc(s.name)+(s.badge?'<i>'+esc(s.badge)+'</i>':'')+'</b><small>'+(s.dur?s.dur+' دقيقة · ':'')+esc(s.desc||'')+'</small></div><b class="pr">'+(s.price?money(s.price):'احجز ›')+'</b></a>';}).join('');
   }).join('');
   var staff=RES.map(function(x){
     var nx=(x.slots||[]).filter(function(t){return !isPast(d1(),t);})[0]||(x.slots||[])[0]||'';
@@ -123,7 +123,7 @@ function vSearch(){
   '<div class="meta"><span class="chip rate">'+STAR+V.rating+' <i>('+V.reviews+')</i></span><span class="chip">'+esc(V.area)+'</span><span class="chip">'+esc(V.hours)+'</span></div></div></section>'+
   '<main class="sheet" style="padding-bottom:84px">'+
   '<div class="sx-qa"><a class="p" href="#/search?s='+SVC[0].id+'&d='+d1()+'&r=any">احجز دلوقتي</a><a class="w" target="_blank" rel="noopener" href="'+waLink('السلام عليكم، حابب أحجز موعد في '+V.name)+'">واتساب</a><a href="tel:+201000889309">اتصل</a></div>'+
-  '<section class="sx"><h2>الخدمات والأسعار</h2><p>اضغط على أي خدمة وشوف المواعيد.</p><div class="sx-menu">'+menu+'</div></section>'+
+  '<section class="sx"><h2>'+(SVC.some(function(s){return s.price;})?'الخدمات والأسعار':'اختار نوع الحجز')+'</h2><p>اضغط على أي اختيار وشوف المواعيد المتاحة.</p><div class="sx-menu">'+menu+'</div></section>'+
   '<section class="sx"><h2>اختار '+esc(RES_WORD)+'</h2><p>اضغط على أي واحد وشوف مواعيده.</p><div class="sx-st">'+staff+'</div></section>'+
   '<section class="sx"><h2>باقات</h2><div class="sx-pk">'+PK.map(function(p){return '<div class="sx-pc"><h3>'+esc(p.name)+'</h3><b>'+esc(p.price)+'</b><ul>'+p.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul><a target="_blank" rel="noopener" href="'+waLink(p.wa)+'">اسأل على واتساب</a></div>';}).join('')+'</div></section>'+
   '<section class="sx"><h2>احجز موعدك</h2><p>اختار الخدمة واليوم والخبيرة.</p><div class="card sbox" id="sx-book">'+
