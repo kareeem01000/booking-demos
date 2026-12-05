@@ -35,3 +35,5 @@ window.VENUE = {
     { id:'x_dina', name:'دينا · أظافر', title:'مانيكير وبديكير وجيل', tags:['جيل','مانيكير','نيل آرت'], photo:null, rating:4.8, menu:['m_nails'], bio:'عناية بالأظافر ورسومات بسيطة، بأدوات معقمة لكل عميلة.', slots:['10:00','12:00','14:30','16:30','19:00','21:00'] }
   ]
 };
+
+(function(){var s=document.createElement("style");s.textContent=".chip.rate,.chip.rate i{color:#fff!important}";document.head.appendChild(s);})();
