@@ -50,3 +50,5 @@ window.VENUE = {
     { id:'s_gum', cat:'c_gum', name:'علاج لثة وإزالة جير', dur:45, price:600, desc:'تنظيف عميق وعلاج التهاب اللثة.' }
   ]
 };
+
+(function(){var s=document.createElement("style");s.textContent=".chip.rate,.chip.rate i{color:#fff!important}";document.head.appendChild(s);})();
