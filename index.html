@@ -1,144 +1,47 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex"><title>نظام حجز أونلاين لأي نشاط</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBFAF6">
+<title>دورك · أنظمة حجز أونلاين</title>
+<meta name="description" content="٢٣ نظام حجز جاهز: العميل يحجز في ٣ خطوات، والحجز يوصل على واتساب وإيميل المكان في نفس اللحظة.">
+<link rel="preload" href="v4/fonts/almarai-400-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="v4/fonts/almarai-700-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="v4/dork.css">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--ink:#141a1f;--muted:#6b7680;--line:#e3e0d8;--bg:#f7f5f0;--surface:#fff;--brand:#14513f;--brand2:#1f7a5c;--gold:#b8893b}
-html,body{margin:0;padding:0}
-body{font-family:'Tajawal',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-h1,h2,h3{font-family:'El Messiri','Tajawal',sans-serif;margin:0;line-height:1.35}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
-header.top{padding:24px 0 4px}
-.brand{display:flex;align-items:center;gap:10px}
-.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-family:'El Messiri';font-weight:700;font-size:19px;box-shadow:0 6px 16px rgba(20,81,63,.25)}
-.brand b{font-family:'El Messiri';font-size:19px}
-.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:-2px}
-.hero{margin:16px 0 0}
-.hero h1{font-size:clamp(22px,5.8vw,30px)}
-.hero p{color:var(--muted);margin:8px 0 0;font-size:14px}
-.search{margin-top:16px;position:sticky;top:0;background:var(--bg);padding:10px 0 12px;z-index:5}
-.search input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:15px;color:var(--ink)}
-.search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(20,81,63,.10)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 4px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;cursor:pointer}
-.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-.sec{margin-top:22px}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
-.sec-head h2{font-size:15px;color:var(--ink)}
-.sec-head span{font-size:12px;color:var(--muted)}
-.rows{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.row{display:flex;align-items:center;gap:12px;padding:14px 16px;text-decoration:none;color:inherit;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:none}
-.row:active{background:#faf9f6}
-.row .tx{flex:1;min-width:0}
-.row b{display:block;font-size:15px}
-.row small{color:var(--muted);font-size:12.5px}
-.row .arw{color:#b9b3a8;font-size:16px}
-.note{margin-top:26px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--muted)}
-.note b{color:var(--ink)}
-.empty{padding:22px 16px;text-align:center;color:var(--muted);font-size:14px}
-footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12px}
-</style><title>نظام حجز أونلاين لأي نشاط</title>
-<meta name="description" content="كتالوج أنظمة حجز جاهزة: عيادات وصالونات وملاعب وقاعات وشاليهات.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="نظام حجز أونلاين">
-<meta property="og:title" content="نظام حجز أونلاين لأي نشاط">
-<meta property="og:description" content="كتالوج أنظمة حجز جاهزة: عيادات وصالونات وملاعب وقاعات وشاليهات.">
-<meta property="og:url" content="https://kareeem01000.github.io/booking-demos/">
-<meta property="og:image" content="https://kareeem01000.github.io/booking-demos/og/hub.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="ar_EG">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="نظام حجز أونلاين لأي نشاط">
-<meta name="twitter:description" content="كتالوج أنظمة حجز جاهزة: عيادات وصالونات وملاعب وقاعات وشاليهات.">
-<meta name="twitter:image" content="https://kareeem01000.github.io/booking-demos/og/hub.jpg">
-</head><body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand"><div class="mark">ح</div><div><b>نظام حجز</b><small>لأي نشاط · نسخة تجريبية</small></div></div>
-  </header>
-
-  <div class="hero">
-    <h1>نظام حجز أونلاين لكل نشاط</h1>
-    <p>نفس النظام في كل نوع: بحث بالمواعيد، أوقات متاحة، تأكيد بكود، متابعة الحجز، وشاشة إدارة. اختار النشاط وجرّب من موبايلك.</p>
-  </div>
-
-  <div class="search">
-    <input id="q" type="search" placeholder="دوّر على نشاط… مثال: عيادة، صالون، ملاعب" autocomplete="off">
-    <div class="chips" id="chips"></div>
-  </div>
-
-  <div id="list"></div>
-
-  <div class="note"><b>ملاحظة:</b> كل الأسماء والأسعار والصور تجريبية، ومفيش أي دفع حقيقي. الحجوزات بتتحفظ على السيرفر، وأي حجز جديد بيوصل إشعار على إيميل المكان.</div>
-  <footer>نظام حجز · نسخة تجريبية للعرض<br><span style="display:inline-block;margin-top:8px">للاستفسار والحجز: <a href="tel:+201000889309" style="color:var(--brand);font-weight:700;text-decoration:none"><bdi>0100 088 9309</bdi></a> · <a href="https://wa.me/201000889309" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700;text-decoration:none">واتساب</a></span></footer>
-</div>
-<script>
-var CATALOG = [
-  { n:'عيادة أسنان',        c:'صحة وعيادات', d:'خدمة ودكتور وموعد',        h:'v4/clinic.html' },
-  { n:'مركز طبي',           c:'صحة وعيادات', d:'أقسام وكل التخصصات',      h:'v4/medical.html' },
-  { n:'عيادة جلدية',        c:'صحة وعيادات', d:'جلد وليزر وتجميل',         h:'v4/derma.html' },
-  { n:'عيادة أطفال',        c:'صحة وعيادات', d:'كشف ومتابعة وتطعيم',       h:'v4/peds.html' },
-  { n:'عيادة عيون',         c:'صحة وعيادات', d:'كشف نظر وشبكية',           h:'v4/ophtha.html' },
-  { n:'عيادة نساء وتوليد',  c:'صحة وعيادات', d:'متابعة حمل وسونار',        h:'v4/obgyn.html' },
-  { n:'علاج طبيعي',         c:'صحة وعيادات', d:'تأهيل ومساج علاجي',        h:'v4/physio.html' },
-  { n:'عيادة بيطرية',       c:'صحة وعيادات', d:'كشف وتطعيم للحيوانات',     h:'v4/vet.html' },
-  { n:'معمل تحاليل وأشعة',  c:'صحة وعيادات', d:'تحاليل وأشعة بمواعيد',     h:'v4/lab.html' },
-  { n:'صالون نسائي',        c:'جمال وعناية', d:'شعر ومكياج وعناية',        h:'v4/salon.html' },
-  { n:'صالون رجالي',        c:'جمال وعناية', d:'قص وحلاقة وتنظيف بشرة',    h:'v4/barber.html' },
-  { n:'جيم',                c:'رياضة وملاعب', d:'حصة أو تدريب شخصي',        h:'v4/gym.html' },
-  { n:'ملاعب بادل وكورة',   c:'رياضة وملاعب', d:'حجز بالساعة',              h:'v4/court.html' },
-  { n:'مطعم',               c:'أكل وكافيهات', d:'حجز طاولة بالعدد والوقت',  h:'v4/resto.html' },
-  { n:'سبا ومساج',          c:'جمال وعناية', d:'مساج وحمام مغربي',         h:'v4/spa.html' },
-  { n:'أكاديمية رياضية',    c:'رياضة وملاعب', d:'تدريب ناشئين',             h:'v4/academy.html' },
-  { n:'مدرب شخصي',          c:'رياضة وملاعب', d:'تدريب فردي وخطة تغذية',    h:'v4/trainer.html' },
-  { n:'ملاعب تنس',          c:'رياضة وملاعب', d:'حجز بالساعة',              h:'v4/tennis.html' },
-  { n:'كافيه',              c:'أكل وكافيهات', d:'حجز طاولة',                h:'v4/cafe.html' },
-  { n:'بلايستيشن وجيمنج',   c:'أكل وكافيهات', d:'حجز جهاز بالساعة',         h:'v4/gaming.html' },
-  { n:'قاعة أفراح ومناسبات', c:'مناسبات',     d:'حجز قاعة بالتجهيز',        h:'v4/hall.html' },
-  { n:'شاليهات وشقق مفروشة', c:'سكن وإقامة',  d:'إقامة قصيرة بالليلة',      h:'v4/chalet.html' },
-  { n:'فندق',               c:'سكن وإقامة',   d:'غرف بأسعار ومتاح يومي',    h:'v4/hotel.html' }
-];
-var COLORS = {'صحة وعيادات':'#0e7f8f','جمال وعناية':'#8c2f5a','رياضة وملاعب':'#3f5d2a','أكل وكافيهات':'#7a4a1e','سكن وإقامة':'#14513f','مناسبات':'#8a6a1f','سيارات':'#2f4858','خدمات':'#5c4b8a','تعليم وأعمال':'#0f5c8c'};
-var state = { q:'', cat:'الكل' };
-function renderChips(){
-  var cats = ['الكل'].concat(Object.keys(CATALOG.reduce(function(a,x){a[x.c]=1;return a;},{})));
-  document.getElementById('chips').innerHTML = cats.map(function(c){
-    return '<button class="chip'+(state.cat===c?' on':'')+'" data-cat="'+c+'">'+c+'</button>';
-  }).join('');
-}
-function render(){
-  var q = state.q.trim();
-  var items = CATALOG.filter(function(x){
-    if (state.cat !== 'الكل' && x.c !== state.cat) return false;
-    if (!q) return true;
-    return (x.n+' '+x.c+' '+x.d).indexOf(q) > -1;
-  });
-  var groups = {};
-  items.forEach(function(x){ (groups[x.c] = groups[x.c] || []).push(x); });
-  var html = '';
-  Object.keys(groups).forEach(function(c){
-    html += '<section class="sec"><div class="sec-head"><h2>'+c+'</h2><span>'+groups[c].length+'</span></div><div class="rows">';
-    groups[c].forEach(function(x){
-      html += '<a class="row" href="'+x.h+'">'+
-        '<span class="tx"><b>'+x.n+'</b><small>'+x.d+'</small></span><span class="arw">←</span></a>';
-    });
-    html += '</div></section>';
-  });
-  if (!items.length) html = '<div class="rows"><div class="empty">مفيش نشاط بالاسم ده.</div></div>';
-  document.getElementById('list').innerHTML = html;
-}
-document.getElementById('chips').addEventListener('click', function(e){
-  var b = e.target.closest('[data-cat]'); if (!b) return;
-  state.cat = b.getAttribute('data-cat'); renderChips(); render();
-});
-document.getElementById('q').addEventListener('input', function(e){
-  state.q = e.target.value; render();
-});
-renderChips(); render();
-</script>
+.hub-hero{padding:34px 0 10px}
+.hub-hero h1{font-size:clamp(28px,7.4vw,46px);line-height:1.25;margin:12px 0 12px;max-width:20ch}
+.hub-hero .lead{font-size:16px;line-height:1.8;color:var(--ink-2);max-width:46ch}
+.hub-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hub-meta span{font-size:12px;color:var(--ink-2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--surface)}
+.vgrid{display:grid;gap:8px}
+.vc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px;transition:border-color .15s}
+.vc:hover{border-color:#CFDBD6}
+.vc-t{min-width:0;flex:1}
+.vc-t b{display:block;font-size:14.5px;font-weight:700;line-height:1.5}
+.vc-t span{display:block;font-size:12px;color:var(--muted);line-height:1.6}
+.vc-a{flex:none;color:var(--muted);font-size:16px}
+.sec-h h2{font-size:15px;letter-spacing:0}
+.sec-h .sm{font-variant-numeric:tabular-nums}
+@media(min-width:760px){.vgrid{grid-template-columns:1fr 1fr}.hub-hero{padding:52px 0 14px}}
+@media(min-width:1000px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <div class="brand"><div class="mark">د</div><div class="brand-txt"><b>دورك</b><span>أنظمة حجز أونلاين</span></div></div>
+  <div class="top-act"><span class="xs muted">23 نظام</span></div>
+</div></header>
+<section class="hub-hero"><div class="wrap">
+  <div class="eyebrow"><span>٢٣ نشاط</span><i class="dot"></i><span>محرك واحد</span></div>
+  <h1>كل نشاط، ونظام حجز جاهز له</h1>
+  <p class="lead">العميل يختار الخدمة والموعد ويكتب اسمه ورقمه، والحجز يوصل على واتساب المكان وإيميله في نفس اللحظة، وبيتحفظ في لوحة الإدارة.</p>
+  <div class="hub-meta"><span>حجز في ٣ خطوات</span><span>واتساب وإيميل فورًا</span><span>لوحة إدارة بكلمة سر</span><span>شغال على الموبايل</span></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="sec-h"><h2>صحة وعيادات</h2><span class="sm muted">9</span></div><div class="vgrid"><a class="vc" href="v4/clinic.html"><span class="vc-t"><b>عيادة أسنان</b><span>مواعيد دكاترة وفروع وخدمات وأسعار</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/medical.html"><span class="vc-t"><b>مركز طبي</b><span>أقسام وتخصصات وكل الدكاترة</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/derma.html"><span class="vc-t"><b>عيادة جلدية</b><span>جلد وليزر وتجميل</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/peds.html"><span class="vc-t"><b>عيادة أطفال</b><span>كشف ومتابعة وتطعيم</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/ophtha.html"><span class="vc-t"><b>عيادة عيون</b><span>كشف نظر وشبكية</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/obgyn.html"><span class="vc-t"><b>عيادة نساء وتوليد</b><span>متابعة حمل وسونار</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/physio.html"><span class="vc-t"><b>علاج طبيعي</b><span>تأهيل ومساج علاجي</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/vet.html"><span class="vc-t"><b>عيادة بيطرية</b><span>كشف وتطعيم للحيوانات</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/lab.html"><span class="vc-t"><b>معمل تحاليل وأشعة</b><span>تحاليل وأشعة بمواعيد</span></span><span class="vc-a" aria-hidden="true">‹</span></a></div></div></section><section class="sec"><div class="wrap"><div class="sec-h"><h2>جمال وعناية</h2><span class="sm muted">3</span></div><div class="vgrid"><a class="vc" href="v4/salon.html"><span class="vc-t"><b>صالون نسائي</b><span>شعر ومكياج وعناية</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/barber.html"><span class="vc-t"><b>صالون رجالي</b><span>قص وحلاقة وتنظيف بشرة</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/spa.html"><span class="vc-t"><b>سبا ومساج</b><span>مساج وحمام مغربي</span></span><span class="vc-a" aria-hidden="true">‹</span></a></div></div></section><section class="sec"><div class="wrap"><div class="sec-h"><h2>رياضة وملاعب</h2><span class="sm muted">5</span></div><div class="vgrid"><a class="vc" href="v4/gym.html"><span class="vc-t"><b>جيم</b><span>حصة أو تدريب شخصي</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/court.html"><span class="vc-t"><b>ملاعب بادل وكورة</b><span>حجز بالساعة</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/tennis.html"><span class="vc-t"><b>ملاعب تنس</b><span>حجز بالساعة</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/academy.html"><span class="vc-t"><b>أكاديمية رياضية</b><span>تدريب ناشئين</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/trainer.html"><span class="vc-t"><b>مدرب شخصي</b><span>تدريب فردي وخطة تغذية</span></span><span class="vc-a" aria-hidden="true">‹</span></a></div></div></section><section class="sec"><div class="wrap"><div class="sec-h"><h2>أكل وكافيهات</h2><span class="sm muted">3</span></div><div class="vgrid"><a class="vc" href="v4/resto.html"><span class="vc-t"><b>مطعم</b><span>حجز طاولة بالعدد والوقت</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/cafe.html"><span class="vc-t"><b>كافيه</b><span>حجز طاولة</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/gaming.html"><span class="vc-t"><b>بلايستيشن وجيمنج</b><span>حجز جهاز بالساعة</span></span><span class="vc-a" aria-hidden="true">‹</span></a></div></div></section><section class="sec"><div class="wrap"><div class="sec-h"><h2>سكن وإقامة</h2><span class="sm muted">2</span></div><div class="vgrid"><a class="vc" href="v4/hotel.html"><span class="vc-t"><b>فندق</b><span>غرف بأسعار ومتاح يومي</span></span><span class="vc-a" aria-hidden="true">‹</span></a><a class="vc" href="v4/chalet.html"><span class="vc-t"><b>شاليهات وشقق مفروشة</b><span>إقامة قصيرة بالليلة</span></span><span class="vc-a" aria-hidden="true">‹</span></a></div></div></section><section class="sec"><div class="wrap"><div class="sec-h"><h2>مناسبات</h2><span class="sm muted">1</span></div><div class="vgrid"><a class="vc" href="v4/hall.html"><span class="vc-t"><b>قاعة أفراح ومناسبات</b><span>حجز قاعة بالتجهيز</span></span><span class="vc-a" aria-hidden="true">‹</span></a></div></div></section>
+<footer class="foot"><div class="wrap"><div class="foot-top">
+  <div><b>دورك</b><div class="fl">نظام حجز واحد لكل نشاط<br>نفس المحرك، ونفس لوحة الإدارة</div></div>
+</div><div class="note">افتح أي نظام من القايمة عشان تشوفه زي ما العميل هيشوفه. كل نظام ليه لوحة إدارة على نفس الرابط بزيادة <b>#/admin</b>.</div></div></footer>
 </body></html>
