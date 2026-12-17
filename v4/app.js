@@ -472,7 +472,11 @@
       render(); document.getElementById('book').scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
     else if (a === 'day') { S.day = t.getAttribute('data-d'); S.time = ''; render(); }
-    else if (a === 'time') { S.time = t.getAttribute('data-t'); render(); }
+    else if (a === 'time') {
+      S.time = t.getAttribute('data-t'); render();
+      var btn = document.querySelector('[data-a="confirm"]');
+      if (btn && btn.scrollIntoView) btn.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
     else if (a === 'branch') {
       var id = t.getAttribute('data-id');
       if (id) { S.branch = id; S.time = ''; render(); }
