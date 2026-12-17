@@ -4,7 +4,15 @@
 (function () {
   'use strict';
   var V = window.VENUE, C = V.currency || 'ج.م';
-  var SVC = V.services || [], RES = V.resources || V.doctors || [], CATS = V.cats || [], BR = V.branches || [];
+  var SVC = V.services || [], RES = V.resources || V.doctors || [], BR = V.branches || [];
+  var MODE = (V.units && V.units.length) ? 'stay' : 'slot';
+  var UNITS = V.units || [];
+  var CATS = V.cats || [];
+  if (!CATS.length && V.menu && V.menu.length) {
+    CATS = V.menu.filter(function (m) {
+      return SVC.some(function (x) { return x.menu === m.id; });
+    });
+  }
   var root = document.getElementById('app');
   var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -99,6 +107,9 @@
 
   /* ---------- state ---------- */
   var S = {
+    unit: UNITS.length ? UNITS[0].id : '',
+    ci: iso(addDays(today(), 1)),
+    co: iso(addDays(today(), 3)),
     svc: SVC.length ? SVC[0].id : '',
     doc: 'any',
     day: iso(today()),
@@ -117,7 +128,9 @@
   }
 
   /* ---------- booking card ---------- */
-  function card() {
+  function card() { return MODE === 'stay' ? stayCard() : slotCard(); }
+
+  function slotCard() {
     if (S.done) return doneCard(S.done);
     var svc = svcOf(S.svc) || SVC[0];
     var times = timesForDay(S.day);
@@ -197,6 +210,7 @@
         '<div><dt>الخدمة</dt><dd>' + esc(b.unit_name) + '</dd></div>' +
         '<div><dt>الموعد</dt><dd>' + esc(fdate(b.start_date)) + ' · ' + esc(b.slot || '') + '</dd></div>' +
         (b.res_name ? '<div><dt>' + esc(RES_WORD) + '</dt><dd>' + esc(b.res_name) + '</dd></div>' : '') +
+        (b.nights && b.nights > 1 ? '<div><dt>عدد الليالي</dt><dd>' + b.nights + '</dd></div>' : '') +
         '<div><dt>الإجمالي</dt><dd>' + money(b.total) + '</dd></div>' +
       '</dl></div>' +
       '<div style="display:flex;gap:8px;margin-top:12px">' +
@@ -408,6 +422,7 @@
 
   /* ---------- booking submit ---------- */
   async function submit() {
+    if (MODE === 'stay') return submitStay();
     var nameEl = document.getElementById('f_name'), phoneEl = document.getElementById('f_phone');
     var name = (nameEl && nameEl.value || '').trim(), phone = (phoneEl && phoneEl.value || '').replace(/\s/g, '');
     S.err = '';
@@ -448,6 +463,98 @@
     } catch (e) {
       S.err = 'الحجز ماسجلش. راجع النت وجرّب تاني، أو احجز على واتساب.';
     }
+    render();
+  }
+
+  /* ---------- stay mode (hotel, chalet) ---------- */
+  function nightsBetween(a, b) {
+    if (!a || !b) return 0;
+    var n = Math.round((parse(b) - parse(a)) / 864e5);
+    return n > 0 ? n : 0;
+  }
+  function unitBusy(u, ci, co) {
+    for (var i = 0; i < booked.length; i++) {
+      var b = booked[i];
+      if (b.unit_id !== u.id || b.status === 'rejected') continue;
+      var bs = b.start_date, be = b.end_date || b.start_date;
+      if (ci < be && co > bs) return true;
+    }
+    return false;
+  }
+  function stayTotal(u, ci, co) {
+    var n = nightsBetween(ci, co);
+    var base = u.base || u.price || 0;
+    var wd = parse(ci).getDay();
+    return Math.round(base * n);
+  }
+  function stayCard() {
+    if (S.done) return doneCard(S.done);
+    var u = null;
+    for (var i = 0; i < UNITS.length; i++) if (UNITS[i].id === S.unit) u = UNITS[i];
+    if (!u) u = UNITS[0];
+    var n = nightsBetween(S.ci, S.co);
+    var busy = n ? unitBusy(u, S.ci, S.co) : false;
+    var total = n ? stayTotal(u, S.ci, S.co) : 0;
+
+    var roomChips = '<div class="svcs">' + UNITS.map(function (x) {
+      return '<button class="svc" data-a="unit" data-id="' + x.id + '" aria-pressed="' + (x.id === u.id) + '">' +
+        '<b>' + esc(x.name) + '</b><span>' + money(x.base || x.price) + ' / ليلة</span></button>';
+    }).join('') + '</div>';
+
+    var avail = '';
+    if (!n) avail = '<p class="slot-msg">اختار تاريخ الوصول والمغادرة.</p>';
+    else if (busy) avail = '<p class="slot-msg">' + esc(u.name) + ' محجوزة في الفترة دي. جرّب تواريخ تانية أو أوضة تانية.</p>';
+    else avail = '<p class="slot-msg" style="color:var(--accent)">متاحة · ' + n + ' ' + (n === 1 ? 'ليلة' : 'ليالٍ') + '</p>';
+
+    return '<div class="book" id="book">' +
+      '<div class="book-head"><h2>احجز ' + esc(V.unitWord || 'إقامة') + '</h2></div>' +
+      '<div class="step is-set"><div class="step-h"><span class="step-n">1</span><span class="step-t">' + esc(V.resWord || 'الغرفة') + '</span>' +
+        '<span class="step-v">لحد ' + (u.cap || 2) + ' أفراد</span></div>' + roomChips + '</div>' +
+      '<div class="step' + (n && !busy ? ' is-set' : '') + '"><div class="step-h"><span class="step-n">2</span><span class="step-t">التواريخ</span>' +
+        '<span class="step-v">' + (n ? '<b>' + n + ' ' + (n === 1 ? 'ليلة' : 'ليالٍ') + '</b>' : 'اختار التواريخ') + '</span></div>' +
+        '<div class="fields" style="grid-template-columns:1fr 1fr;gap:8px">' +
+          '<label class="field"><span>الوصول</span><input class="in" id="f_ci" type="date" value="' + esc(S.ci) + '" min="' + iso(today()) + '"></label>' +
+          '<label class="field"><span>المغادرة</span><input class="in" id="f_co" type="date" value="' + esc(S.co) + '" min="' + iso(addDays(today(), 1)) + '"></label>' +
+        '</div>' + avail + '</div>' +
+      '<div class="step' + (n && !busy ? ' is-set' : '') + '"><div class="step-h"><span class="step-n">3</span><span class="step-t">بياناتك</span>' +
+        '<span class="step-v">' + (total ? '<b>' + money(total) + '</b>' : '') + '</span></div>' +
+        '<div class="fields">' +
+          '<label class="field"><span>الاسم</span><input class="in" id="f_name" autocomplete="name" placeholder="الاسم بالكامل" value="' + esc(savedName()) + '"></label>' +
+          '<label class="field"><span>الموبايل</span><input class="in" id="f_phone" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" value="' + esc(savedPhone()) + '"></label>' +
+        '</div>' +
+        (S.err ? '<p class="err">' + esc(S.err) + '</p>' : '') +
+        '<div style="margin-top:10px"><button class="btn" data-a="confirm"' + (n && !busy ? '' : ' disabled') + '>أكّد الحجز' + (total ? ' · ' + money(total) : '') + '</button></div>' +
+        '<p class="btn-note">' + esc(V.policies && V.policies.pay ? V.policies.pay : 'الدفع عند الوصول') + '.</p>' +
+      '</div></div>';
+  }
+
+  async function submitStay() {
+    var nameEl = document.getElementById('f_name'), phoneEl = document.getElementById('f_phone');
+    var name = (nameEl && nameEl.value || '').trim(), phone = (phoneEl && phoneEl.value || '').replace(/\s/g, '');
+    S.err = '';
+    var n = nightsBetween(S.ci, S.co);
+    var u = null;
+    for (var i = 0; i < UNITS.length; i++) if (UNITS[i].id === S.unit) u = UNITS[i];
+    if (!u) u = UNITS[0];
+    if (!n) { S.err = 'اختار تاريخين صح.'; return render(); }
+    if (unitBusy(u, S.ci, S.co)) { S.err = 'الفترة دي اتحجزت. اختار غيرها.'; return render(); }
+    if (name.length < 3) { S.err = 'اكتب الاسم بالكامل.'; return render(); }
+    if (!/^01[0-9]{9}$/.test(phone)) { S.err = 'الموبايل لازم 11 رقم ويبدأ بـ 01.'; return render(); }
+    var total = stayTotal(u, S.ci, S.co);
+    var btn = document.querySelector('[data-a="confirm"]');
+    if (btn) { btn.disabled = true; btn.textContent = 'بنسجل الحجز…'; }
+    try {
+      var b = await DB.create({
+        venue_id: V.id, unit_id: u.id, unit_name: u.name,
+        guest_name: name, guest_phone: phone, guest_email: '',
+        notes: '', start_date: S.ci, end_date: S.co, guests: 2, nights: n,
+        total: total, deposit: Math.round(total * ((V.policies && V.policies.deposit) || 0)),
+        fees: 0, tax: 0, nights_total: total, slot: ''
+      });
+      try { sessionStorage.setItem('bk_name', name); sessionStorage.setItem('bk_phone', phone); } catch (e) {}
+      S.done = b; S.done.nights = n;
+      booked.push({ unit_id: u.id, start_date: S.ci, end_date: S.co, slot: '', status: 'pending' });
+    } catch (e) { S.err = 'الحجز ماسجلش. راجع النت وجرّب تاني.'; }
     render();
   }
 
@@ -495,6 +602,7 @@
     else if (a === 'jump') {
       e.preventDefault(); document.getElementById('book').scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
+    else if (a === 'unit') { S.unit = t.getAttribute('data-id'); S.err = ''; render(); }
     else if (a === 'confirm') { submit(); }
     else if (a === 'again') { S.done = null; S.time = ''; render(); }
     else if (a === 'adm-login') {
@@ -513,6 +621,12 @@
   });
 
   document.addEventListener('change', function (e) {
+    if (e.target.id === 'f_ci' || e.target.id === 'f_co') {
+      S.ci = document.getElementById('f_ci').value || S.ci;
+      S.co = document.getElementById('f_co').value || S.co;
+      if (S.co <= S.ci) S.co = iso(addDays(parse(S.ci), 1));
+      S.err = ''; render(); return;
+    }
     var t = e.target.closest('[data-a="branch"]');
     if (t && t.tagName === 'SELECT') { S.branch = t.value; S.time = ''; render(); }
   });
