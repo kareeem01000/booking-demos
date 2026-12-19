@@ -161,7 +161,7 @@ window.PAGE = (function () {
 
     var packs = (V.packages || []).length ? '<section class="sec"><div class="wrap">' +
       '<div class="sec-h rv"><p class="kicker">عروض</p><h2>منيو جاهز للمجموعات والمناسبات</h2>' +
-      '<p class="sub">كل عرض بسعره وتفاصيله، والحجز بيوصلك على واتساب فورًا.</p></div>' +
+      '<p class="sub">كل عرض بسعره وتفاصيله، ولو عايز تحجز بيه كلّمهم على واتساب.</p></div>' +
       '<div class="packs">' + V.packages.map(function (p) {
         return '<article class="pack rv"><div><h3>' + esc(p.name) + '</h3><div class="price">' + esc(p.price) + '</div></div>' +
           '<ul>' + p.items.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>' +
